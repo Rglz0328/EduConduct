@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>EduConduct</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+</head>
+
+<body>
+
+  <!-- =========================
+       LOGIN
+  ========================== -->
+
+  <section id="loginContainer">
+
+    <div class="login-box">
+
+      <div class="logos">
+
+        <img
+          src="logo-mined.png"
+          alt="Logo MINED"
+          class="logo-escuela"
+        >
+
+        <img
+          src="logo-escuela.png"
+          alt="Logo Escuela"
+          class="logo-escuela"
+        >
+
+      </div>
+
+      <h1>
+        EduConduct
+      </h1>
+
+      <p>
+        Centro Escolar Cantón El Norte
+      </p>
+
+      <form id="formLogin">
+
+        <label>
+          Usuario
+        </label>
+
+        <input
+          type="text"
+          id="usuario"
+          placeholder="Ingrese usuario"
+          autocomplete="off"
+        >
+
+        <label>
+          Contraseña
+        </label>
+
+        <input
+          type="password"
+          id="clave"
+          placeholder="Ingrese contraseña"
+        >
+
+        <button type="submit">
+
+          Ingresar
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- =========================
+       SISTEMA
+  ========================== -->
+
+  <main id="sistema">
+
+    <div class="layout">
+
+      <!-- =========================
+           SIDEBAR
+      ========================== -->
+
+      <aside class="sidebar">
+
+        <div>
+
+          <div class="sidebar-top">
+
+            <img
+              src="logo-escuela.png"
+              class="sidebar-logo"
+            >
+
+            <h2>
+              EduConduct
+            </h2>
+
+          </div>
+
+          <nav class="sidebar-menu">
+
+            <button
+              class="menu-btn"
+              data-section="dashboardSection"
+            >
+              Dashboard
+            </button>
+
+            <button
+              class="menu-btn"
+              data-section="fichaSection"
+            >
+              Gestión estudiantil
+            </button>
+
+            <button
+              class="menu-btn"
+              data-section="estadisticaSection"
+            >
+              Estadísticas
+            </button>
+
+            <button
+              class="menu-btn"
+              data-section="gradoSection"
+            >
+              Seguimiento grados
+            </button>
+
+            <button
+              class="menu-btn"
+              data-section="alertaSection"
+            >
+              Alertas
+            </button>
+
+            <button
+              class="menu-btn"
+              data-section="historialSection"
+            >
+              Historial
+            </button>
+
+          </nav>
+
+        </div>
+
+        <button
+          type="button"
+          id="btnCerrarSesion"
+        >
+          Cerrar sesión
+        </button>
+
+      </aside>
+
+      <!-- =========================
+           CONTENIDO
+      ========================== -->
+
+      <section class="contenido">
+
+        <!-- =========================
+             DASHBOARD
+        ========================== -->
+
+        <div
+          id="dashboardSection"
+          class="contenido-section"
+        >
+
+          <h1 class="titulo-panel">
+            Dashboard General
+          </h1>
+
+          <section class="dashboard">
+
+            <div class="card dashboard-card">
+
+              <h3>
+                Total Estudiantes
+              </h3>
+
+              <p id="totalEstudiantes">
+                0
+              </p>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+              <h3>
+                Total Deméritos
+              </h3>
+
+              <p id="totalDemeritos">
+                0
+              </p>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+              <h3>
+                Reconocimientos
+              </h3>
+
+              <p id="totalReconocimientos">
+                0
+              </p>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+              <h3>
+                Estudiantes críticos
+              </h3>
+
+              <p id="totalCriticos">
+                0
+              </p>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- =========================
+             GESTIÓN ESTUDIANTIL
+        ========================== -->
+
+        <div
+          id="fichaSection"
+          class="contenido-section"
+          style="display:none"
+        >
+
+          <div class="ficha-accion-grid">
+
+            <!-- =========================
+                 FICHA
+            ========================== -->
+
+            <section class="card">
+
+              <h2>
+                Gestión estudiantil
+              </h2>
+
+              <input
+                type="text"
+                id="buscarFicha"
+                list="listaFicha"
+                placeholder="Buscar estudiante"
+              >
+
+              <datalist id="listaFicha"></datalist>
+
+              <button
+                type="button"
+                id="btnLimpiarBusqueda"
+              >
+                Limpiar estudiante
+              </button>
+
+              <div id="contenidoFicha">
+
+                <p>
+                  Seleccione un estudiante
+                </p>
+
+              </div>
+
+            </section>
+
+            <!-- =========================
+                 ACCIONES
+            ========================== -->
+
+            <section class="card">
+
+              <h2>
+                Registrar acción
+              </h2>
+
+              <form id="formAccion">
+
+                <label>
+                  Tipo de acción
+                </label>
+
+                <select id="tipoAccion">
+
+                  <option value="">
+                    Seleccione
+                  </option>
+
+                  <option value="demerito">
+                    Demérito
+                  </option>
+
+                  <option value="redencion">
+                    Redención
+                  </option>
+
+                  <option value="reconocimiento">
+                    Reconocimiento
+                  </option>
+
+                </select>
+
+                <label>
+                  Detalle
+                </label>
+
+                <select id="descripcionAccion">
+
+                  <option value="">
+                    Seleccione opción
+                  </option>
+
+                </select>
+
+                <input
+                  type="text"
+                  id="otraDescripcion"
+                  placeholder="Escriba otra descripción"
+                  style="display:none"
+                >
+
+                <label id="labelNivel">
+                  Nivel
+                </label>
+
+                <select id="nivelAccion">
+
+                  <option value="">
+                    Seleccione
+                  </option>
+
+                  <option value="leve">
+                    Leve
+                  </option>
+
+                  <option value="grave">
+                    Grave
+                  </option>
+
+                  <option value="muy grave">
+                    Muy grave
+                  </option>
+
+                </select>
+
+                <label>
+                  Fecha de asignación
+                </label>
+
+                <input
+                  type="date"
+                  id="fechaAccion"
+                >
+
+                <button type="submit">
+
+                  Guardar acción
+
+                </button>
+
+              </form>
+
+            </section>
+
+          </div>
+
+        </div>
+
+        <!-- =========================
+             ESTADÍSTICAS
+        ========================== -->
+
+        <div
+          id="estadisticaSection"
+          class="contenido-section"
+          style="display:none"
+        >
+
+          <section class="card">
+
+            <h2>
+              Estadísticas
+            </h2>
+
+            <select id="tipoEstadistica">
+
+              <option value="">
+                Seleccione estadística
+              </option>
+
+              <option value="semana">
+                Estadística semanal
+              </option>
+
+              <option value="mes">
+                Estadística mensual
+              </option>
+
+            </select>
+
+            <div class="fechas-estadisticas">
+
+              <div>
+
+                <label>
+                  Fecha inicio
+                </label>
+
+                <input
+                  type="date"
+                  id="fechaInicio"
+                >
+
+              </div>
+
+              <div>
+
+                <label>
+                  Fecha fin
+                </label>
+
+                <input
+                  type="date"
+                  id="fechaFin"
+                >
+
+              </div>
+
+            </div>
+
+            <div id="estadisticasContenido">
+
+              <p>
+                Seleccione tipo de estadística
+              </p>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- =========================
+             GRADOS
+        ========================== -->
+
+        <div
+          id="gradoSection"
+          class="contenido-section"
+          style="display:none"
+        >
+
+          <section class="card">
+
+            <h2>
+              Seguimiento por grados
+            </h2>
+
+            <div class="grados-grid">
+
+              <button
+                type="button"
+                class="grado-btn"
+              >
+                4°
+              </button>
+
+              <button
+                type="button"
+                class="grado-btn"
+              >
+                5°
+              </button>
+
+              <button
+                type="button"
+                class="grado-btn"
+              >
+                6°
+              </button>
+
+              <button
+                type="button"
+                class="grado-btn"
+              >
+                7°
+              </button>
+
+              <button
+                type="button"
+                class="grado-btn"
+              >
+                8°
+              </button>
+
+              <button
+                type="button"
+                class="grado-btn"
+              >
+                9°
+              </button>
+
+            </div>
+
+            <div id="contenidoGrado">
+
+              <p>
+                Seleccione un grado
+              </p>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- =========================
+             ALERTAS
+        ========================== -->
+
+        <div
+          id="alertaSection"
+          class="contenido-section"
+          style="display:none"
+        >
+
+          <section class="card">
+
+            <h2>
+              Alertas conductuales
+            </h2>
+
+            <ul id="listaAlertas"></ul>
+
+          </section>
+
+        </div>
+
+        <!-- =========================
+             HISTORIAL
+        ========================== -->
+
+        <div
+          id="historialSection"
+          class="contenido-section"
+          style="display:none"
+        >
+
+          <section class="card">
+
+            <h2>
+              Actividad reciente
+            </h2>
+
+            <ul id="listaHistorial"></ul>
+
+          </section>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <script
+    type="module"
+    src="script.js"
+  ></script>
+
+</body>
+
+</html>
