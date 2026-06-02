@@ -1816,6 +1816,7 @@ function contarAccionesEstudiante(id) {
 
 /* =========================
    TOP ESTUDIANTES
+   Filtro: solo estudiantes con total > 0
 ========================= */
 
 function obtenerTopEstudiantes() {
