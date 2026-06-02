@@ -1247,6 +1247,7 @@ const gradoBtns = document.querySelectorAll(".grado-btn");
 
 /* =========================
    CLICK GRADOS
+   Delegacion de eventos via document.addEventListener
 ========================= */
 document.addEventListener(
   "click",
