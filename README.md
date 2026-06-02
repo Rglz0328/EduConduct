@@ -94,7 +94,7 @@ El proyecto aplica las siguientes características de calidad definidas en **ISO
 | Josué Benjamín Cuellar Fuentes | CF24022 |
 | Roberto Carlos Arteaga Cruz | AC25018 |
 | Rosmery Eunice Guevara Amaya | GA20070 |
-| Emerson Yahir Rivas López | — |
+| Emerson Yahir Rivas López | RL23011 |
 | Ricardo René Ramírez Sandoval | RS26001 |
 | José Rodrigo Lemus Cardona | LC23013 |
 
