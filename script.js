@@ -2,58 +2,42 @@
    FIREBASE
 ========================= */
 
-import { initializeApp }
-
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-
   getFirestore,
   collection,
   addDoc,
   getDocs,
   deleteDoc,
-  doc
-
-}
-
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  doc,
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* =========================
    CONFIG FIREBASE
 ========================= */
 
 const firebaseConfig = {
+  apiKey: "AIzaSyB9ucz93jItnLXXjgSiw1P-7IjZQL-NRkA",
 
-  apiKey:
-  "AIzaSyB9ucz93jItnLXXjgSiw1P-7IjZQL-NRkA",
+  authDomain: "educonduct-2c72b.firebaseapp.com",
 
-  authDomain:
-  "educonduct-2c72b.firebaseapp.com",
+  projectId: "educonduct-2c72b",
 
-  projectId:
-  "educonduct-2c72b",
+  storageBucket: "educonduct-2c72b.firebasestorage.app",
 
-  storageBucket:
-  "educonduct-2c72b.firebasestorage.app",
+  messagingSenderId: "961557121204",
 
-  messagingSenderId:
-  "961557121204",
-
-  appId:
-  "1:961557121204:web:59de973ac14ce7e60f6fe1"
-
+  appId: "1:961557121204:web:59de973ac14ce7e60f6fe1",
 };
 
 /* =========================
    INICIAR FIREBASE
 ========================= */
 
-const app =
-initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 
-const db =
-getFirestore(app);
+const db = getFirestore(app);
 
 /* =========================
    USUARIO ACTUAL
@@ -66,274 +50,226 @@ let usuarioActual = "";
 ========================= */
 
 const usuarios = [
+  {
+    usuario: "heidi",
+    nombre: "Heidi Umaña",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"heidi",
-  nombre:"Heidi Umaña",
-  clave:"cecen13261"
-},
+  {
+    usuario: "rosmery",
+    nombre: "Rosmery Guevara",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"rosmery",
-  nombre:"Rosmery Guevara",
-  clave:"cecen13261"
-},
+  {
+    usuario: "norma",
+    nombre: "Norma Guzmán",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"norma",
-  nombre:"Norma Guzmán",
-  clave:"cecen13261"
-},
+  {
+    usuario: "mirna",
+    nombre: "Mirna Cruz",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"mirna",
-  nombre:"Mirna Cruz",
-  clave:"cecen13261"
-},
+  {
+    usuario: "leida",
+    nombre: "Leida Flores",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"leida",
-  nombre:"Leida Flores",
-  clave:"cecen13261"
-},
+  {
+    usuario: "luz",
+    nombre: "Luz González",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"luz",
-  nombre:"Luz González",
-  clave:"cecen13261"
-},
+  {
+    usuario: "marta",
+    nombre: "Marta Guevara",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"marta",
-  nombre:"Marta Guevara",
-  clave:"cecen13261"
-},
+  {
+    usuario: "elder",
+    nombre: "Elder Castillo",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"elder",
-  nombre:"Elder Castillo",
-  clave:"cecen13261"
-},
+  {
+    usuario: "osmin",
+    nombre: "Osmin Hernández",
+    clave: "cecen13261",
+  },
 
-{
-  usuario:"osmin",
-  nombre:"Osmin Hernández",
-  clave:"cecen13261"
-},
-
-{
-  usuario:"patricia",
-  nombre:"Patricia Sánchez",
-  clave:"cecen13261"
-}
-
+  {
+    usuario: "patricia",
+    nombre: "Patricia Sánchez",
+    clave: "cecen13261",
+  },
 ];
 
 /* =========================
    LOGIN
 ========================= */
 
-const formLogin =
+const formLogin = document.getElementById("formLogin");
 
-document.getElementById(
-"formLogin"
-);
+const loginContainer = document.getElementById("loginContainer");
 
-const loginContainer =
+const sistema = document.getElementById("sistema");
 
-document.getElementById(
-"loginContainer"
-);
-
-const sistema =
-
-document.getElementById(
-"sistema"
-);
-
-sistema.style.display =
-"none";
+sistema.style.display = "none";
 
 formLogin.addEventListener(
+  "submit",
 
-"submit",
+  function (e) {
+    e.preventDefault();
 
-function(e){
+    const usuario = document
+      .getElementById("usuario")
+      .value.trim()
+      .toLowerCase();
 
-  e.preventDefault();
+    const clave = document.getElementById("clave").value.trim();
 
-  const usuario =
-
-  document.getElementById(
-  "usuario"
-  )
-  .value
-  .trim()
-  .toLowerCase();
-
-  const clave =
-
-  document.getElementById(
-  "clave"
-  )
-  .value
-  .trim();
-
-  const acceso =
-
-  usuarios.find(
-  u =>
-
-  u.usuario === usuario
-
-  &&
-
-  u.clave === clave
-  );
-
-  if(acceso){
-
-    usuarioActual =
-    acceso.nombre;
-
-    loginContainer.style.display =
-    "none";
-
-    sistema.style.display =
-    "block";
-
-  }
-
-  else{
-
-    alert(
-    "Usuario o contraseña incorrectos"
+    const acceso = usuarios.find(
+      (u) => u.usuario === usuario && u.clave === clave,
     );
 
-  }
+    if (acceso) {
+      usuarioActual = acceso.nombre;
 
-});
+      loginContainer.style.display = "none";
+
+      sistema.style.display = "block";
+    } else {
+      alert("Usuario o contraseña incorrectos");
+    }
+  },
+);
 /* =========================
    LISTA ESCOLAR
 ========================= */
 
 let estudiantes = [
-
-/* =========================
+  /* =========================
    4°
 ========================= */
 
-{ id:1, nombre:"MATEO GAMALIEL AMAYA GUEVARA", grado:"4°" },
-{ id:2, nombre:"DANIELA NICOLLE BATRES ARGUETA", grado:"4°" },
-{ id:3, nombre:"GABRIELA MICHELLE FLORES PORTILLO", grado:"4°" },
-{ id:4, nombre:"JONATHAN ANTONIO GARCIA VENTURA", grado:"4°" },
-{ id:5, nombre:"ESPERANZA ISABEL GÓMEZ GÓMEZ", grado:"4°" },
-{ id:6, nombre:"OLMER ESAU GONZALEZ NOLASCO", grado:"4°" },
-{ id:7, nombre:"JOSE DARIEL GONZALEZ PAZ", grado:"4°" },
-{ id:8, nombre:"OBED ISAI GRANADOS BENÍTEZ", grado:"4°" },
-{ id:9, nombre:"ALISSON VALENTINA HENRIQUEZ LUNA", grado:"4°" },
-{ id:10, nombre:"GENESIS JOHANA LUNA LUNA", grado:"4°" },
-{ id:11, nombre:"CARLOS IBRAHIM MARQUEZ SION", grado:"4°" },
-{ id:12, nombre:"MARIO ISAAC MARQUEZ SION", grado:"4°" },
-{ id:13, nombre:"DEYLIN MARICELA MENDOZA CRUZ", grado:"4°" },
-{ id:14, nombre:"JOSNERY LIZBETH PAZ AREVALO", grado:"4°" },
-{ id:15, nombre:"OLIVER ADRIAN PAZ AREVALO", grado:"4°" },
-{ id:16, nombre:"JOSEPH JEREMY RAMIREZ LUNA", grado:"4°" },
-{ id:17, nombre:"ANTHONY ROBERTO ROMERO MATA", grado:"4°" },
+  { id: 1, nombre: "MATEO GAMALIEL AMAYA GUEVARA", grado: "4°" },
+  { id: 2, nombre: "DANIELA NICOLLE BATRES ARGUETA", grado: "4°" },
+  { id: 3, nombre: "GABRIELA MICHELLE FLORES PORTILLO", grado: "4°" },
+  { id: 4, nombre: "JONATHAN ANTONIO GARCIA VENTURA", grado: "4°" },
+  { id: 5, nombre: "ESPERANZA ISABEL GÓMEZ GÓMEZ", grado: "4°" },
+  { id: 6, nombre: "OLMER ESAU GONZALEZ NOLASCO", grado: "4°" },
+  { id: 7, nombre: "JOSE DARIEL GONZALEZ PAZ", grado: "4°" },
+  { id: 8, nombre: "OBED ISAI GRANADOS BENÍTEZ", grado: "4°" },
+  { id: 9, nombre: "ALISSON VALENTINA HENRIQUEZ LUNA", grado: "4°" },
+  { id: 10, nombre: "GENESIS JOHANA LUNA LUNA", grado: "4°" },
+  { id: 11, nombre: "CARLOS IBRAHIM MARQUEZ SION", grado: "4°" },
+  { id: 12, nombre: "MARIO ISAAC MARQUEZ SION", grado: "4°" },
+  { id: 13, nombre: "DEYLIN MARICELA MENDOZA CRUZ", grado: "4°" },
+  { id: 14, nombre: "JOSNERY LIZBETH PAZ AREVALO", grado: "4°" },
+  { id: 15, nombre: "OLIVER ADRIAN PAZ AREVALO", grado: "4°" },
+  { id: 16, nombre: "JOSEPH JEREMY RAMIREZ LUNA", grado: "4°" },
+  { id: 17, nombre: "ANTHONY ROBERTO ROMERO MATA", grado: "4°" },
 
-/* =========================
+  /* =========================
    5°
 ========================= */
 
-{ id:18, nombre:"DAYANA MAYDELI GARCIA GARCIA", grado:"5°" },
-{ id:19, nombre:"HENRY ISAIAS GONZALEZ MORALES", grado:"5°" },
-{ id:20, nombre:"JOSE LUIS GONZALEZ VIGIL", grado:"5°" },
-{ id:21, nombre:"ESTEFANY ANGELY HERNANDEZ ERAZO", grado:"5°" },
-{ id:22, nombre:"YARITZA MARISOL HERNANDEZ NOLASCO", grado:"5°" },
-{ id:23, nombre:"DYLAN ARIEL LUNA SORTO", grado:"5°" },
-{ id:24, nombre:"LEYDI VERÓNICA MARQUEZ LOPEZ", grado:"5°" },
-{ id:25, nombre:"NAROBY GISSEL MARQUEZ UMAÑA", grado:"5°" },
-{ id:26, nombre:"ESTELA MARELI ORTIZ RIVERA", grado:"5°" },
-{ id:27, nombre:"FERNANDO OSAEL PEREZ ARGUETA", grado:"5°" },
-{ id:28, nombre:"YUVISNEY ALDAIR RIVAS MARTINEZ", grado:"5°" },
-{ id:29, nombre:"EMERSON STEVEN RIVAS SION", grado:"5°" },
-{ id:30, nombre:"NALLELY ELIZABETH ROMERO ALVARENGA", grado:"5°" },
-{ id:31, nombre:"MAURICIO ABISAI SALAMANCA DIAZ", grado:"5°" },
-{ id:32, nombre:"MARIELA ROCIO ZELAYA MARTINEZ", grado:"5°" },
+  { id: 18, nombre: "DAYANA MAYDELI GARCIA GARCIA", grado: "5°" },
+  { id: 19, nombre: "HENRY ISAIAS GONZALEZ MORALES", grado: "5°" },
+  { id: 20, nombre: "JOSE LUIS GONZALEZ VIGIL", grado: "5°" },
+  { id: 21, nombre: "ESTEFANY ANGELY HERNANDEZ ERAZO", grado: "5°" },
+  { id: 22, nombre: "YARITZA MARISOL HERNANDEZ NOLASCO", grado: "5°" },
+  { id: 23, nombre: "DYLAN ARIEL LUNA SORTO", grado: "5°" },
+  { id: 24, nombre: "LEYDI VERÓNICA MARQUEZ LOPEZ", grado: "5°" },
+  { id: 25, nombre: "NAROBY GISSEL MARQUEZ UMAÑA", grado: "5°" },
+  { id: 26, nombre: "ESTELA MARELI ORTIZ RIVERA", grado: "5°" },
+  { id: 27, nombre: "FERNANDO OSAEL PEREZ ARGUETA", grado: "5°" },
+  { id: 28, nombre: "YUVISNEY ALDAIR RIVAS MARTINEZ", grado: "5°" },
+  { id: 29, nombre: "EMERSON STEVEN RIVAS SION", grado: "5°" },
+  { id: 30, nombre: "NALLELY ELIZABETH ROMERO ALVARENGA", grado: "5°" },
+  { id: 31, nombre: "MAURICIO ABISAI SALAMANCA DIAZ", grado: "5°" },
+  { id: 32, nombre: "MARIELA ROCIO ZELAYA MARTINEZ", grado: "5°" },
 
-/* =========================
+  /* =========================
    6°
 ========================= */
 
-{ id:33, nombre:"JUSTIN FARID AMAYA GONZALEZ", grado:"6°" },
-{ id:34, nombre:"KELYN LISBETH BENITEZ VIGIL", grado:"6°" },
-{ id:35, nombre:"ESNEY DARIO GOMEZ DIAZ", grado:"6°" },
-{ id:36, nombre:"BRANDON STEVEN GOMEZ RIVERA", grado:"6°" },
-{ id:37, nombre:"JEFERSON LEONEL GÓMEZ LUNA", grado:"6°" },
-{ id:38, nombre:"DAYRIN DANIELA GRANADOS BENITEZ", grado:"6°" },
-{ id:39, nombre:"ANTONY ABILIO HERNANDEZ GONZALEZ", grado:"6°" },
-{ id:40, nombre:"OSCAR ENRIQUE HERNÁNDEZ SANTIAGO", grado:"6°" },
-{ id:41, nombre:"KAMILA ESTEFANIA SORTO SANCHEZ", grado:"6°" },
-{ id:42, nombre:"WALTER EDMILSON VASQUEZ ROMERO", grado:"6°" },
+  { id: 33, nombre: "JUSTIN FARID AMAYA GONZALEZ", grado: "6°" },
+  { id: 34, nombre: "KELYN LISBETH BENITEZ VIGIL", grado: "6°" },
+  { id: 35, nombre: "ESNEY DARIO GOMEZ DIAZ", grado: "6°" },
+  { id: 36, nombre: "BRANDON STEVEN GOMEZ RIVERA", grado: "6°" },
+  { id: 37, nombre: "JEFERSON LEONEL GÓMEZ LUNA", grado: "6°" },
+  { id: 38, nombre: "DAYRIN DANIELA GRANADOS BENITEZ", grado: "6°" },
+  { id: 39, nombre: "ANTONY ABILIO HERNANDEZ GONZALEZ", grado: "6°" },
+  { id: 40, nombre: "OSCAR ENRIQUE HERNÁNDEZ SANTIAGO", grado: "6°" },
+  { id: 41, nombre: "KAMILA ESTEFANIA SORTO SANCHEZ", grado: "6°" },
+  { id: 42, nombre: "WALTER EDMILSON VASQUEZ ROMERO", grado: "6°" },
 
-/* =========================
+  /* =========================
    7°
 ========================= */
 
-{ id:43, nombre:"CRISTOPHER EDILBERTO AMAYA GUEVARA", grado:"7°" },
-{ id:44, nombre:"JUAN CARLOS ARGUETA GOMEZ", grado:"7°" },
-{ id:45, nombre:"KAREN JAZMINE ESCOBAR FUENTES", grado:"7°" },
-{ id:46, nombre:"ONÁN EZEQUIEL FLORES LUNA", grado:"7°" },
-{ id:47, nombre:"MILEIDY ELIZABETH GARCIA GOMEZ", grado:"7°" },
-{ id:48, nombre:"JORDAN STEPHEN GARCÍA LÓPEZ", grado:"7°" },
-{ id:49, nombre:"YENIFER LISBETH GONZALEZ NOLASCO", grado:"7°" },
-{ id:50, nombre:"NELSON NOE GUEVARA HERNÁNDEZ", grado:"7°" },
-{ id:51, nombre:"MELQUI JOSUE HERNANDEZ PEREZ", grado:"7°" },
-{ id:52, nombre:"OCWIN GABRIEL ORTIZ VELASQUEZ", grado:"7°" },
-{ id:53, nombre:"IRVING ALEXIS PÉREZ MARTÍNEZ", grado:"7°" },
-{ id:54, nombre:"IRVIN ENOC RAMIREZ GARCIA", grado:"7°" },
-{ id:55, nombre:"DIANA MARICELA REYES CORTEZ", grado:"7°" },
-{ id:56, nombre:"WILFREDO GEOVANY SORTO SÁNCHEZ", grado:"7°" },
-{ id:57, nombre:"BEILIN LISSETH UMAÑA ARRIAZA", grado:"7°" },
+  { id: 43, nombre: "CRISTOPHER EDILBERTO AMAYA GUEVARA", grado: "7°" },
+  { id: 44, nombre: "JUAN CARLOS ARGUETA GOMEZ", grado: "7°" },
+  { id: 45, nombre: "KAREN JAZMINE ESCOBAR FUENTES", grado: "7°" },
+  { id: 46, nombre: "ONÁN EZEQUIEL FLORES LUNA", grado: "7°" },
+  { id: 47, nombre: "MILEIDY ELIZABETH GARCIA GOMEZ", grado: "7°" },
+  { id: 48, nombre: "JORDAN STEPHEN GARCÍA LÓPEZ", grado: "7°" },
+  { id: 49, nombre: "YENIFER LISBETH GONZALEZ NOLASCO", grado: "7°" },
+  { id: 50, nombre: "NELSON NOE GUEVARA HERNÁNDEZ", grado: "7°" },
+  { id: 51, nombre: "MELQUI JOSUE HERNANDEZ PEREZ", grado: "7°" },
+  { id: 52, nombre: "OCWIN GABRIEL ORTIZ VELASQUEZ", grado: "7°" },
+  { id: 53, nombre: "IRVING ALEXIS PÉREZ MARTÍNEZ", grado: "7°" },
+  { id: 54, nombre: "IRVIN ENOC RAMIREZ GARCIA", grado: "7°" },
+  { id: 55, nombre: "DIANA MARICELA REYES CORTEZ", grado: "7°" },
+  { id: 56, nombre: "WILFREDO GEOVANY SORTO SÁNCHEZ", grado: "7°" },
+  { id: 57, nombre: "BEILIN LISSETH UMAÑA ARRIAZA", grado: "7°" },
 
-/* =========================
+  /* =========================
    8°
 ========================= */
 
-{ id:58, nombre:"ALEXIS GUSTAVO ARÉVALO REYES", grado:"8°" },
-{ id:59, nombre:"CRISTIAN ALEXANDER ARGUETA DURÁN", grado:"8°" },
-{ id:60, nombre:"JUAN DAVID ARGUETA GONZÁLEZ", grado:"8°" },
-{ id:61, nombre:"DAVID ELISEO ARGUETA VENTURA", grado:"8°" },
-{ id:62, nombre:"DERLIN OSAEL DIAZ GOMEZ", grado:"8°" },
-{ id:63, nombre:"STIVEN JAHIR DIAZ MENDEZ", grado:"8°" },
-{ id:64, nombre:"GUSTAVO EDENILSON GOMEZ SARAVIA", grado:"8°" },
-{ id:65, nombre:"SAIRA SAFIRA GÓMEZ DIAZ", grado:"8°" },
-{ id:66, nombre:"DERIS ANTONIO GÓMEZ FERNÁNDEZ", grado:"8°" },
-{ id:67, nombre:"DOUGLAS EDILBERTO GÓMEZ MÁRQUEZ", grado:"8°" },
-{ id:68, nombre:"KENDY ISABEL GONZALEZ VIGIL", grado:"8°" },
-{ id:69, nombre:"DIEGO BENJAMIN HERNÁNDEZ CHICA", grado:"8°" },
-{ id:70, nombre:"VICTOR ANTHONY LOPEZ RUIZ", grado:"8°" },
-{ id:71, nombre:"EVER DANIEL MÁRQUEZ AMAYA", grado:"8°" },
-{ id:72, nombre:"FELIPE ISMAEL MENDOZA CRUZ", grado:"8°" },
-{ id:73, nombre:"HELEN BRISEYDA ORTIZ VELASQUEZ", grado:"8°" },
-{ id:74, nombre:"EMILY TATIANA RAMOS FLORES", grado:"8°" },
-{ id:75, nombre:"DAYANA MARISOL ROMERO FLORES", grado:"8°" },
-{ id:76, nombre:"ASHLEY ADIBEY VELASQUEZ MÁRQUEZ", grado:"8°" },
+  { id: 58, nombre: "ALEXIS GUSTAVO ARÉVALO REYES", grado: "8°" },
+  { id: 59, nombre: "CRISTIAN ALEXANDER ARGUETA DURÁN", grado: "8°" },
+  { id: 60, nombre: "JUAN DAVID ARGUETA GONZÁLEZ", grado: "8°" },
+  { id: 61, nombre: "DAVID ELISEO ARGUETA VENTURA", grado: "8°" },
+  { id: 62, nombre: "DERLIN OSAEL DIAZ GOMEZ", grado: "8°" },
+  { id: 63, nombre: "STIVEN JAHIR DIAZ MENDEZ", grado: "8°" },
+  { id: 64, nombre: "GUSTAVO EDENILSON GOMEZ SARAVIA", grado: "8°" },
+  { id: 65, nombre: "SAIRA SAFIRA GÓMEZ DIAZ", grado: "8°" },
+  { id: 66, nombre: "DERIS ANTONIO GÓMEZ FERNÁNDEZ", grado: "8°" },
+  { id: 67, nombre: "DOUGLAS EDILBERTO GÓMEZ MÁRQUEZ", grado: "8°" },
+  { id: 68, nombre: "KENDY ISABEL GONZALEZ VIGIL", grado: "8°" },
+  { id: 69, nombre: "DIEGO BENJAMIN HERNÁNDEZ CHICA", grado: "8°" },
+  { id: 70, nombre: "VICTOR ANTHONY LOPEZ RUIZ", grado: "8°" },
+  { id: 71, nombre: "EVER DANIEL MÁRQUEZ AMAYA", grado: "8°" },
+  { id: 72, nombre: "FELIPE ISMAEL MENDOZA CRUZ", grado: "8°" },
+  { id: 73, nombre: "HELEN BRISEYDA ORTIZ VELASQUEZ", grado: "8°" },
+  { id: 74, nombre: "EMILY TATIANA RAMOS FLORES", grado: "8°" },
+  { id: 75, nombre: "DAYANA MARISOL ROMERO FLORES", grado: "8°" },
+  { id: 76, nombre: "ASHLEY ADIBEY VELASQUEZ MÁRQUEZ", grado: "8°" },
 
-/* =========================
+  /* =========================
    9°
 ========================= */
 
-{ id:77, nombre:"DALWIN MOISES GÓMEZ GÓMEZ", grado:"9°" },
-{ id:78, nombre:"HENRY DAVID ARANA SANDOVAL", grado:"9°" },
-{ id:79, nombre:"EVER ALEXANDER GÓMEZ HERNÁNDEZ", grado:"9°" },
-{ id:80, nombre:"ALISSON MELISA GONZALEZ GOMEZ", grado:"9°" },
-{ id:81, nombre:"TATIANA DENISSE GUEVARA MELÉNDEZ", grado:"9°" },
-{ id:82, nombre:"IZHAR ELIEL PÉREZ GRANADOS", grado:"9°" },
-{ id:83, nombre:"KIMBERLY AZUCENA RAMÍREZ LUNA", grado:"9°" },
-{ id:84, nombre:"VICTOR MANUEL SORTO GUEVARA", grado:"9°" },
-{ id:85, nombre:"NAYELI ESTEFANI SORTO ORELLANA", grado:"9°" }
-
+  { id: 77, nombre: "DALWIN MOISES GÓMEZ GÓMEZ", grado: "9°" },
+  { id: 78, nombre: "HENRY DAVID ARANA SANDOVAL", grado: "9°" },
+  { id: 79, nombre: "EVER ALEXANDER GÓMEZ HERNÁNDEZ", grado: "9°" },
+  { id: 80, nombre: "ALISSON MELISA GONZALEZ GOMEZ", grado: "9°" },
+  { id: 81, nombre: "TATIANA DENISSE GUEVARA MELÉNDEZ", grado: "9°" },
+  { id: 82, nombre: "IZHAR ELIEL PÉREZ GRANADOS", grado: "9°" },
+  { id: 83, nombre: "KIMBERLY AZUCENA RAMÍREZ LUNA", grado: "9°" },
+  { id: 84, nombre: "VICTOR MANUEL SORTO GUEVARA", grado: "9°" },
+  { id: 85, nombre: "NAYELI ESTEFANI SORTO ORELLANA", grado: "9°" },
 ];
 
 /* =========================
@@ -346,67 +282,37 @@ let historial = [];
    CARGAR HISTORIAL
 ========================= */
 
-async function cargarHistorial(){
-
+async function cargarHistorial() {
   historial = [];
 
-  const querySnapshot =
+  const querySnapshot = await getDocs(collection(db, "historial"));
 
-  await getDocs(
-    collection(db,"historial")
-  );
-
-  querySnapshot.forEach(
-  function(docu){
-
+  querySnapshot.forEach(function (docu) {
     historial.push({
+      firebaseId: docu.id,
 
-      firebaseId:
-      docu.id,
-
-      ...docu.data()
-
+      ...docu.data(),
     });
-
   });
-
 }
 /* =========================
    DASHBOARD
 ========================= */
 
-const totalEstudiantes =
+const totalEstudiantes = document.getElementById("totalEstudiantes");
 
-document.getElementById(
-"totalEstudiantes"
-);
+const totalDemeritos = document.getElementById("totalDemeritos");
 
-const totalDemeritos =
+const totalReconocimientos = document.getElementById("totalReconocimientos");
 
-document.getElementById(
-"totalDemeritos"
-);
-
-const totalReconocimientos =
-
-document.getElementById(
-"totalReconocimientos"
-);
-
-const totalCriticos =
-
-document.getElementById(
-"totalCriticos"
-);
+const totalCriticos = document.getElementById("totalCriticos");
 
 /* =========================
    ACTUALIZAR DASHBOARD
 ========================= */
 
-function actualizarDashboard(){
-
-  totalEstudiantes.textContent =
-  estudiantes.length;
+function actualizarDashboard() {
+  totalEstudiantes.textContent = estudiantes.length;
 
   let demeritos = 0;
 
@@ -414,183 +320,89 @@ function actualizarDashboard(){
 
   let criticos = 0;
 
-  historial.forEach(function(item){
-
-    if(
-      item.tipo ===
-      "demerito"
-    ){
-
+  historial.forEach(function (item) {
+    if (item.tipo === "demerito") {
       demeritos++;
-
     }
 
-    if(
-      item.tipo ===
-      "reconocimiento"
-    ){
-
+    if (item.tipo === "reconocimiento") {
       reconocimientos++;
-
     }
-
   });
 
-  estudiantes.forEach(function(estudiante){
-
+  estudiantes.forEach(function (estudiante) {
     let demeritosAlumno = 0;
 
     let redencionesAlumno = 0;
 
-    historial.forEach(function(item){
-
-      if(
-        item.estudianteId ===
-        estudiante.id
-      ){
-
-        if(
-          item.tipo ===
-          "demerito"
-        ){
-
+    historial.forEach(function (item) {
+      if (item.estudianteId === estudiante.id) {
+        if (item.tipo === "demerito") {
           demeritosAlumno++;
-
         }
 
-        if(
-          item.tipo ===
-          "redencion"
-        ){
-
+        if (item.tipo === "redencion") {
           redencionesAlumno++;
-
         }
-
       }
-
     });
 
-    const total =
+    const total = demeritosAlumno - redencionesAlumno;
 
-    demeritosAlumno
-    -
-    redencionesAlumno;
-
-    if(total >= 15){
-
+    if (total >= 15) {
       criticos++;
-
     }
-
   });
 
-  totalDemeritos.textContent =
-  demeritos;
+  totalDemeritos.textContent = demeritos;
 
-  totalReconocimientos.textContent =
-  reconocimientos;
+  totalReconocimientos.textContent = reconocimientos;
 
-  totalCriticos.textContent =
-  criticos;
-
+  totalCriticos.textContent = criticos;
 }
 
 /* =========================
    BUSCADOR
 ========================= */
 
-const buscarFicha =
+const buscarFicha = document.getElementById("buscarFicha");
 
-document.getElementById(
-"buscarFicha"
-);
+const listaFicha = document.getElementById("listaFicha");
 
-const listaFicha =
-
-document.getElementById(
-"listaFicha"
-);
-
-const contenidoFicha =
-
-document.getElementById(
-"contenidoFicha"
-);
+const contenidoFicha = document.getElementById("contenidoFicha");
 
 /* =========================
    FORMULARIO
 ========================= */
 
-const formAccion =
+const formAccion = document.getElementById("formAccion");
 
-document.getElementById(
-"formAccion"
-);
+const tipoAccion = document.getElementById("tipoAccion");
 
-const tipoAccion =
+const descripcionAccion = document.getElementById("descripcionAccion");
 
-document.getElementById(
-"tipoAccion"
-);
+const otraDescripcion = document.getElementById("otraDescripcion");
 
-const descripcionAccion =
+const nivelAccion = document.getElementById("nivelAccion");
 
-document.getElementById(
-"descripcionAccion"
-);
+const labelNivel = document.getElementById("labelNivel");
 
-const otraDescripcion =
-
-document.getElementById(
-"otraDescripcion"
-);
-
-const nivelAccion =
-
-document.getElementById(
-"nivelAccion"
-);
-
-const labelNivel =
-
-document.getElementById(
-"labelNivel"
-);
-
-const fechaAccion =
-
-document.getElementById(
-"fechaAccion"
-);
+const fechaAccion = document.getElementById("fechaAccion");
 
 /* =========================
    CARGAR BUSCADOR
 ========================= */
 
-function cargarBuscadorFicha(){
+function cargarBuscadorFicha() {
+  listaFicha.innerHTML = "";
 
-  listaFicha.innerHTML =
-  "";
+  estudiantes.forEach(function (estudiante) {
+    const option = document.createElement("option");
 
-  estudiantes.forEach(
-  function(estudiante){
+    option.value = estudiante.nombre;
 
-    const option =
-
-    document.createElement(
-    "option"
-    );
-
-    option.value =
-    estudiante.nombre;
-
-    listaFicha.appendChild(
-    option
-    );
-
+    listaFicha.appendChild(option);
   });
-
 }
 
 /* =========================
@@ -598,249 +410,122 @@ function cargarBuscadorFicha(){
 ========================= */
 
 buscarFicha.addEventListener(
+  "input",
 
-"input",
+  function () {
+    const nombre = buscarFicha.value;
 
-function(){
+    const estudiante = estudiantes.find((e) => e.nombre === nombre);
 
-  const nombre =
-  buscarFicha.value;
+    if (!estudiante) {
+      contenidoFicha.innerHTML = "<p>Estudiante no encontrado</p>";
 
-  const estudiante =
-
-  estudiantes.find(
-  e => e.nombre === nombre
-  );
-
-  if(!estudiante){
-
-    contenidoFicha.innerHTML =
-
-    "<p>Estudiante no encontrado</p>";
-
-    return;
-
-  }
-
-  let demeritos = 0;
-  let redenciones = 0;
-  let reconocimientos = 0;
-
-  historial.forEach(function(item){
-
-    if(
-      item.estudianteId ===
-      estudiante.id
-    ){
-
-      if(
-        item.tipo ===
-        "demerito"
-      ){
-
-        demeritos++;
-
-      }
-
-      if(
-        item.tipo ===
-        "redencion"
-      ){
-
-        redenciones++;
-
-      }
-
-      if(
-        item.tipo ===
-        "reconocimiento"
-      ){
-
-        reconocimientos++;
-
-      }
-
+      return;
     }
 
-  });
-
-  const total =
-
-  demeritos
-  -
-  redenciones;
-
-  let alerta =
-  "⚪ NORMAL";
-
-  if(total >= 3){
-
-    alerta =
-    "🟢 VERDE";
-
-  }
-
-  if(total >= 6){
-
-    alerta =
-    "🟡 AMARILLO";
-
-  }
-
-  if(total >= 10){
-
-    alerta =
-    "🟠 NARANJA";
-
-  }
-
-  if(total >= 15){
-
-    alerta =
-    "🔴 ROJO";
-
-  }
-
-  let html =
-
-  "<h3>" +
-
-  estudiante.nombre +
-
-  "</h3>";
-
-  html +=
-
-  "<p><strong>Grado:</strong> " +
-
-  estudiante.grado +
-
-  "</p>";
-
-  html +=
-
-  "<p><strong>Deméritos:</strong> " +
-
-  demeritos +
-
-  "</p>";
-
-  html +=
-
-  "<p><strong>Redenciones:</strong> " +
-
-  redenciones +
-
-  "</p>";
-
-  html +=
-
-  "<p><strong>Reconocimientos:</strong> " +
-
-  reconocimientos +
-
-  "</p>";
-
-  html +=
-
-  "<p><strong>Total:</strong> " +
-
-  total +
-
-  "</p>";
-
-  html +=
-
-  "<p><strong>Alerta:</strong> " +
-
-  alerta +
-
-  "</p>";
-
-  html +=
-
-  "<h4>Historial</h4>";
-
-  html +=
-  "<ul>";
-
-  historial
-  .slice()
-  .reverse()
-  .forEach(function(item){
-
-    if(
-      item.estudianteId ===
-      estudiante.id
-    ){
-
-      html +=
-
-      "<li>" +
-
-      "<button " +
-
-      "onclick='eliminarAccion(\"" +
-
-      item.firebaseId +
-
-      "\")'>" +
-
-      "Eliminar" +
-
-      "</button>" +
-
-      item.tipo.toUpperCase() +
-
-      " | Docente: " +
-
-      item.docente +
-
-      " | " +
-
-      item.descripcion +
-
-      " | " +
-
-      item.fecha +
-
-      "</li>";
-
+    let demeritos = 0;
+    let redenciones = 0;
+    let reconocimientos = 0;
+
+    historial.forEach(function (item) {
+      if (item.estudianteId === estudiante.id) {
+        if (item.tipo === "demerito") {
+          demeritos++;
+        }
+
+        if (item.tipo === "redencion") {
+          redenciones++;
+        }
+
+        if (item.tipo === "reconocimiento") {
+          reconocimientos++;
+        }
+      }
+    });
+
+    const total = demeritos - redenciones;
+
+    let alerta = "⚪ NORMAL";
+
+    if (total >= 3) {
+      alerta = "🟢 VERDE";
     }
 
-  });
+    if (total >= 6) {
+      alerta = "🟡 AMARILLO";
+    }
 
-  html +=
-  "</ul>";
+    if (total >= 10) {
+      alerta = "🟠 NARANJA";
+    }
 
-  contenidoFicha.innerHTML =
-  html;
+    if (total >= 15) {
+      alerta = "🔴 ROJO";
+    }
 
-});
+    let html = "<h3>" + estudiante.nombre + "</h3>";
+
+    html += "<p><strong>Grado:</strong> " + estudiante.grado + "</p>";
+
+    html += "<p><strong>Deméritos:</strong> " + demeritos + "</p>";
+
+    html += "<p><strong>Redenciones:</strong> " + redenciones + "</p>";
+
+    html += "<p><strong>Reconocimientos:</strong> " + reconocimientos + "</p>";
+
+    html += "<p><strong>Total:</strong> " + total + "</p>";
+
+    html += "<p><strong>Alerta:</strong> " + alerta + "</p>";
+
+    html += "<h4>Historial</h4>";
+
+    html += "<ul>";
+
+    historial
+      .slice()
+      .reverse()
+      .forEach(function (item) {
+        if (item.estudianteId === estudiante.id) {
+          html +=
+            "<li>" +
+            "<button " +
+            "onclick='eliminarAccion(\"" +
+            item.firebaseId +
+            "\")'>" +
+            "Eliminar" +
+            "</button>" +
+            item.tipo.toUpperCase() +
+            " | Docente: " +
+            item.docente +
+            " | " +
+            item.descripcion +
+            " | " +
+            item.fecha +
+            "</li>";
+        }
+      });
+
+    html += "</ul>";
+
+    contenidoFicha.innerHTML = html;
+  },
+);
 
 /* =========================
    LIMPIAR ESTUDIANTE
 ========================= */
 
-const btnLimpiarBusqueda =
-
-document.getElementById(
-"btnLimpiarBusqueda"
-);
+const btnLimpiarBusqueda = document.getElementById("btnLimpiarBusqueda");
 
 btnLimpiarBusqueda.addEventListener(
+  "click",
 
-"click",
+  function () {
+    buscarFicha.value = "";
 
-function(){
-
-  buscarFicha.value = "";
-
-  contenidoFicha.innerHTML =
-
-  "<p>Seleccione un estudiante</p>";
-
-});
+    contenidoFicha.innerHTML = "<p>Seleccione un estudiante</p>";
+  },
+);
 
 cargarBuscadorFicha();
 /* =========================
@@ -848,123 +533,113 @@ cargarBuscadorFicha();
 ========================= */
 
 const faltasLeves = [
+  "No saludar al entrar o salir del aula",
 
-"No saludar al entrar o salir del aula",
+  "Omitir por favor al hacer solicitud",
 
-"Omitir por favor al hacer solicitud",
+  "Omitir gracias al recibir apoyo",
 
-"Omitir gracias al recibir apoyo",
+  "No portar materiales escolares",
 
-"No portar materiales escolares",
+  "Conversar en momentos inadecuados",
 
-"Conversar en momentos inadecuados",
+  "Interrumpir la clase",
 
-"Interrumpir la clase",
+  "Lanzar objetos pequeños",
 
-"Lanzar objetos pequeños",
+  "No copiar tareas",
 
-"No copiar tareas",
+  "No mantener orden del aula",
 
-"No mantener orden del aula",
+  "Uso inadecuado del uniforme",
 
-"Uso inadecuado del uniforme",
-
-"Otra"
-
+  "Otra",
 ];
 
 const faltasGraves = [
+  "Uso de lenguaje irrespetuoso",
 
-"Uso de lenguaje irrespetuoso",
+  "Falta de respeto a compañero",
 
-"Falta de respeto a compañero",
+  "Falta de respeto a docente",
 
-"Falta de respeto a docente",
+  "Falta de respeto al personal",
 
-"Falta de respeto al personal",
+  "Uso de dispositivos móviles",
 
-"Uso de dispositivos móviles",
+  "Mal uso de dispositivo electrónico",
 
-"Mal uso de dispositivo electrónico",
+  "Salir sin permiso",
 
-"Salir sin permiso",
+  "Ocultar información importante",
 
-"Ocultar información importante",
+  "Desobediencia reiterada",
 
-"Desobediencia reiterada",
+  "Daño leve a mobiliario",
 
-"Daño leve a mobiliario",
-
-"Otra"
-
+  "Otra",
 ];
 
 const faltasMuyGraves = [
+  "Violencia física",
 
-"Violencia física",
+  "Destruir pertenencias ajenas",
 
-"Destruir pertenencias ajenas",
+  "Destruir mobiliario escolar",
 
-"Destruir mobiliario escolar",
+  "Amenazas",
 
-"Amenazas",
+  "Acoso escolar",
 
-"Acoso escolar",
+  "Agresión verbal grave",
 
-"Agresión verbal grave",
+  "Portar objetos peligrosos",
 
-"Portar objetos peligrosos",
+  "Fuga de clases",
 
-"Fuga de clases",
+  "Conducta inapropiada reiterada",
 
-"Conducta inapropiada reiterada",
-
-"Otra"
-
+  "Otra",
 ];
 
 const opcionesRedencion = [
+  "Participación positiva",
 
-"Participación positiva",
+  "Mejora de conducta",
 
-"Mejora de conducta",
+  "Apoyo escolar",
 
-"Apoyo escolar",
+  "Trabajo colaborativo",
 
-"Trabajo colaborativo",
+  "Respeto constante",
 
-"Respeto constante",
+  "Entrega puntual de tareas",
 
-"Entrega puntual de tareas",
+  "Orden y limpieza",
 
-"Orden y limpieza",
+  "Actitud positiva",
 
-"Actitud positiva",
-
-"Otra"
-
+  "Otra",
 ];
 
 const opcionesReconocimiento = [
+  "Excelencia académica",
 
-"Excelencia académica",
+  "Buen compañerismo",
 
-"Buen compañerismo",
+  "Liderazgo positivo",
 
-"Liderazgo positivo",
+  "Respeto ejemplar",
 
-"Respeto ejemplar",
+  "Responsabilidad",
 
-"Responsabilidad",
+  "Solidaridad",
 
-"Solidaridad",
+  "Puntualidad",
 
-"Puntualidad",
+  "Excelente disciplina",
 
-"Excelente disciplina",
-
-"Otra"
-
+  "Otra",
 ];
 
 /* =========================
@@ -972,361 +647,198 @@ const opcionesReconocimiento = [
 ========================= */
 
 tipoAccion.addEventListener(
+  "change",
 
-"change",
+  function () {
+    descripcionAccion.innerHTML = '<option value="">Seleccione opción</option>';
 
-function(){
+    otraDescripcion.style.display = "none";
 
-  descripcionAccion.innerHTML =
+    nivelAccion.style.display = "block";
 
-  '<option value="">Seleccione opción</option>';
+    labelNivel.style.display = "block";
 
-  otraDescripcion.style.display =
-  "none";
-
-  nivelAccion.style.display =
-  "block";
-
-  labelNivel.style.display =
-  "block";
-
-  /* =========================
+    /* =========================
      DEMÉRITO
   ========================= */
 
-  if(
-    tipoAccion.value ===
-    "demerito"
-  ){
+    if (tipoAccion.value === "demerito") {
+      faltasLeves.forEach(function (opcion) {
+        const option = document.createElement("option");
 
-    faltasLeves.forEach(function(opcion){
+        option.value = opcion;
 
-      const option =
+        option.textContent = "LEVE - " + opcion;
 
-      document.createElement(
-      "option"
-      );
+        descripcionAccion.appendChild(option);
+      });
 
-      option.value =
-      opcion;
+      faltasGraves.forEach(function (opcion) {
+        const option = document.createElement("option");
 
-      option.textContent =
-      "LEVE - " + opcion;
+        option.value = opcion;
 
-      descripcionAccion.appendChild(
-      option
-      );
+        option.textContent = "GRAVE - " + opcion;
 
-    });
+        descripcionAccion.appendChild(option);
+      });
 
-    faltasGraves.forEach(function(opcion){
+      faltasMuyGraves.forEach(function (opcion) {
+        const option = document.createElement("option");
 
-      const option =
+        option.value = opcion;
 
-      document.createElement(
-      "option"
-      );
+        option.textContent = "MUY GRAVE - " + opcion;
 
-      option.value =
-      opcion;
+        descripcionAccion.appendChild(option);
+      });
+    }
 
-      option.textContent =
-      "GRAVE - " + opcion;
-
-      descripcionAccion.appendChild(
-      option
-      );
-
-    });
-
-    faltasMuyGraves.forEach(function(opcion){
-
-      const option =
-
-      document.createElement(
-      "option"
-      );
-
-      option.value =
-      opcion;
-
-      option.textContent =
-      "MUY GRAVE - " + opcion;
-
-      descripcionAccion.appendChild(
-      option
-      );
-
-    });
-
-  }
-
-  /* =========================
+    /* =========================
      REDENCIÓN
   ========================= */
 
-  if(
-    tipoAccion.value ===
-    "redencion"
-  ){
+    if (tipoAccion.value === "redencion") {
+      nivelAccion.style.display = "none";
 
-    nivelAccion.style.display =
-    "none";
+      labelNivel.style.display = "none";
 
-    labelNivel.style.display =
-    "none";
+      opcionesRedencion.forEach(function (opcion) {
+        const option = document.createElement("option");
 
-    opcionesRedencion.forEach(
-    function(opcion){
+        option.value = opcion;
 
-      const option =
+        option.textContent = opcion;
 
-      document.createElement(
-      "option"
-      );
+        descripcionAccion.appendChild(option);
+      });
+    }
 
-      option.value =
-      opcion;
-
-      option.textContent =
-      opcion;
-
-      descripcionAccion.appendChild(
-      option
-      );
-
-    });
-
-  }
-
-  /* =========================
+    /* =========================
      RECONOCIMIENTO
   ========================= */
 
-  if(
-    tipoAccion.value ===
-    "reconocimiento"
-  ){
+    if (tipoAccion.value === "reconocimiento") {
+      nivelAccion.style.display = "none";
 
-    nivelAccion.style.display =
-    "none";
+      labelNivel.style.display = "none";
 
-    labelNivel.style.display =
-    "none";
+      opcionesReconocimiento.forEach(function (opcion) {
+        const option = document.createElement("option");
 
-    opcionesReconocimiento.forEach(
-    function(opcion){
+        option.value = opcion;
 
-      const option =
+        option.textContent = opcion;
 
-      document.createElement(
-      "option"
-      );
-
-      option.value =
-      opcion;
-
-      option.textContent =
-      opcion;
-
-      descripcionAccion.appendChild(
-      option
-      );
-
-    });
-
-  }
-
-});
+        descripcionAccion.appendChild(option);
+      });
+    }
+  },
+);
 
 /* =========================
    MOSTRAR INPUT OTRO
 ========================= */
 
 descripcionAccion.addEventListener(
+  "change",
 
-"change",
-
-function(){
-
-  if(
-    descripcionAccion.value ===
-    "Otra"
-  ){
-
-    otraDescripcion.style.display =
-    "block";
-
-  }
-
-  else{
-
-    otraDescripcion.style.display =
-    "none";
-
-  }
-
-});
+  function () {
+    if (descripcionAccion.value === "Otra") {
+      otraDescripcion.style.display = "block";
+    } else {
+      otraDescripcion.style.display = "none";
+    }
+  },
+);
 
 /* =========================
    GUARDAR ACCIÓN
 ========================= */
 
-formAccion.onsubmit =
-
-async function(e){
-
+formAccion.onsubmit = async function (e) {
   e.preventDefault();
 
-  const estudiante =
+  const estudiante = estudiantes.find((e) => e.nombre === buscarFicha.value);
 
-  estudiantes.find(
-  e =>
-
-  e.nombre ===
-  buscarFicha.value
-  );
-
-  if(!estudiante){
-
-    alert(
-    "Seleccione un estudiante"
-    );
+  if (!estudiante) {
+    alert("Seleccione un estudiante");
 
     return;
-
   }
 
-  let descripcion =
+  let descripcion = descripcionAccion.value;
 
-  descripcionAccion.value;
-
-  if(
-    descripcion ===
-    "Otra"
-  ){
-
-    descripcion =
-    otraDescripcion.value;
-
+  if (descripcion === "Otra") {
+    descripcion = otraDescripcion.value;
   }
 
   let nivel = "";
 
-  if(
-    tipoAccion.value ===
-    "demerito"
-  ){
-
-    if(
-      faltasLeves.includes(
-      descripcion
-      )
-    ){
-
+  if (tipoAccion.value === "demerito") {
+    if (faltasLeves.includes(descripcion)) {
       nivel = "leve";
-
     }
 
-    if(
-      faltasGraves.includes(
-      descripcion
-      )
-    ){
-
+    if (faltasGraves.includes(descripcion)) {
       nivel = "grave";
-
     }
 
-    if(
-      faltasMuyGraves.includes(
-      descripcion
-      )
-    ){
-
+    if (faltasMuyGraves.includes(descripcion)) {
       nivel = "muy grave";
-
     }
-
   }
 
   let puntos = 0;
 
-  if(nivel === "leve"){
+  if (nivel === "leve") {
     puntos = 1;
   }
 
-  if(nivel === "grave"){
+  if (nivel === "grave") {
     puntos = 2;
   }
 
-  if(nivel === "muy grave"){
+  if (nivel === "muy grave") {
     puntos = 3;
   }
 
   const nuevaAccion = {
-
     id: Date.now(),
 
-    estudianteId:
-    estudiante.id,
+    estudianteId: estudiante.id,
 
-    nombre:
-    estudiante.nombre,
+    nombre: estudiante.nombre,
 
-    grado:
-    estudiante.grado,
+    grado: estudiante.grado,
 
-    docente:
-    usuarioActual,
+    docente: usuarioActual,
 
-    tipo:
-    tipoAccion.value,
+    tipo: tipoAccion.value,
 
-    descripcion:
-    descripcion,
+    descripcion: descripcion,
 
-    nivel:
-    nivel,
+    nivel: nivel,
 
-    puntos:
-    puntos,
+    puntos: puntos,
 
-    fecha:
-    fechaAccion.value
-    ||
-    new Date()
-    .toLocaleDateString()
-
+    fecha: fechaAccion.value || new Date().toLocaleDateString(),
   };
 
-  try{
+  try {
+    const docRef = await addDoc(
+      collection(db, "historial"),
 
-    const docRef =
-
-    await addDoc(
-
-      collection(
-      db,
-      "historial"
-      ),
-
-      nuevaAccion
-
+      nuevaAccion,
     );
 
-    nuevaAccion.firebaseId =
-    docRef.id;
+    nuevaAccion.firebaseId = docRef.id;
 
-    historial.push(
-    nuevaAccion
-    );
+    historial.push(nuevaAccion);
 
     actualizarDashboard();
 
-    buscarFicha.dispatchEvent(
-    new Event("input")
-    );
+    buscarFicha.dispatchEvent(new Event("input"));
 
     mostrarAlertas();
 
@@ -1334,60 +846,28 @@ async function(e){
 
     formAccion.reset();
 
-    mostrarMensaje(
-    "Elemento guardado correctamente"
-    );
-
-  }
-  catch(error){
-
+    mostrarMensaje("Elemento guardado correctamente");
+  } catch (error) {
     console.log(error);
 
-    alert(
-    "Error en Firebase"
-    );
-
+    alert("Error en Firebase");
   }
-
 };
 /* =========================
    ELIMINAR ACCIÓN
 ========================= */
 
-window.eliminarAccion =
+window.eliminarAccion = async function (firebaseId) {
+  const confirmar = confirm("¿Desea eliminar esta acción?");
 
-async function(firebaseId){
-
-  const confirmar =
-
-  confirm(
-  "¿Desea eliminar esta acción?"
-  );
-
-  if(!confirmar){
+  if (!confirmar) {
     return;
   }
 
-  try{
+  try {
+    await deleteDoc(doc(db, "historial", firebaseId));
 
-    await deleteDoc(
-
-      doc(
-      db,
-      "historial",
-      firebaseId
-      )
-
-    );
-
-    historial =
-
-    historial.filter(
-    item =>
-
-    item.firebaseId !==
-    firebaseId
-    );
+    historial = historial.filter((item) => item.firebaseId !== firebaseId);
 
     actualizarDashboard();
 
@@ -1395,867 +875,492 @@ async function(firebaseId){
 
     mostrarHistorialGeneral();
 
-    buscarFicha.dispatchEvent(
-    new Event("input")
-    );
+    buscarFicha.dispatchEvent(new Event("input"));
 
-    mostrarMensaje(
-    "Acción eliminada"
-    );
-
-  }
-
-  catch(error){
-
+    mostrarMensaje("Acción eliminada");
+  } catch (error) {
     console.log(error);
 
-    alert(
-    "Error al eliminar"
-    );
-
+    alert("Error al eliminar");
   }
-
 };
 
 /* =========================
    ALERTAS
 ========================= */
 
-const listaAlertas =
-
-document.getElementById(
-"listaAlertas"
-);
+const listaAlertas = document.getElementById("listaAlertas");
 
 /* =========================
    MOSTRAR ALERTAS
 ========================= */
 
-function mostrarAlertas(){
+function mostrarAlertas() {
+  listaAlertas.innerHTML = "";
 
-  listaAlertas.innerHTML =
-  "";
-
-  estudiantes.forEach(function(estudiante){
-
+  estudiantes.forEach(function (estudiante) {
     let demeritos = 0;
 
     let redenciones = 0;
 
-    historial.forEach(function(item){
-
-      if(
-        item.estudianteId ===
-        estudiante.id
-      ){
-
-        if(
-          item.tipo ===
-          "demerito"
-        ){
-
+    historial.forEach(function (item) {
+      if (item.estudianteId === estudiante.id) {
+        if (item.tipo === "demerito") {
           demeritos++;
-
         }
 
-        if(
-          item.tipo ===
-          "redencion"
-        ){
-
+        if (item.tipo === "redencion") {
           redenciones++;
-
         }
-
       }
-
     });
 
-    const total =
+    const total = demeritos - redenciones;
 
-    demeritos
-    -
-    redenciones;
+    if (total >= 3) {
+      const li = document.createElement("li");
 
-    if(total >= 3){
+      let color = "alerta-verde";
 
-      const li =
+      let nivel = "VERDE";
 
-      document.createElement(
-      "li"
-      );
+      if (total >= 6) {
+        color = "alerta-amarilla";
 
-      let color =
-      "alerta-verde";
-
-      let nivel =
-      "VERDE";
-
-      if(total >= 6){
-
-        color =
-        "alerta-amarilla";
-
-        nivel =
-        "AMARILLO";
-
+        nivel = "AMARILLO";
       }
 
-      if(total >= 10){
+      if (total >= 10) {
+        color = "alerta-naranja";
 
-        color =
-        "alerta-naranja";
-
-        nivel =
-        "NARANJA";
-
+        nivel = "NARANJA";
       }
 
-      if(total >= 15){
+      if (total >= 15) {
+        color = "alerta-roja";
 
-        color =
-        "alerta-roja";
-
-        nivel =
-        "ROJO";
-
+        nivel = "ROJO";
       }
 
-      li.className =
-      color;
+      li.className = color;
 
       li.innerHTML =
+        estudiante.nombre +
+        " | " +
+        estudiante.grado +
+        " | " +
+        total +
+        " deméritos | ALERTA " +
+        nivel;
 
-      estudiante.nombre +
-
-      " | " +
-
-      estudiante.grado +
-
-      " | " +
-
-      total +
-
-      " deméritos | ALERTA " +
-
-      nivel;
-
-      listaAlertas.appendChild(
-      li
-      );
-
+      listaAlertas.appendChild(li);
     }
-
   });
-
 }
 
 /* =========================
    HISTORIAL GENERAL
 ========================= */
 
-const listaHistorial =
-
-document.getElementById(
-"listaHistorial"
-);
+const listaHistorial = document.getElementById("listaHistorial");
 
 /* =========================
    MOSTRAR HISTORIAL
 ========================= */
 
-function mostrarHistorialGeneral(){
-
-  listaHistorial.innerHTML =
-  "";
+function mostrarHistorialGeneral() {
+  listaHistorial.innerHTML = "";
 
   historial
-  .slice()
-  .reverse()
-  .forEach(function(item){
+    .slice()
+    .reverse()
+    .forEach(function (item) {
+      const li = document.createElement("li");
 
-    const li =
+      li.innerHTML =
+        "<strong>" +
+        item.nombre +
+        "</strong><br>" +
+        item.tipo.toUpperCase() +
+        " | " +
+        item.descripcion +
+        "<br>" +
+        "Docente: " +
+        item.docente +
+        "<br>" +
+        "Fecha: " +
+        item.fecha;
 
-    document.createElement(
-    "li"
-    );
-
-    li.innerHTML =
-
-    "<strong>" +
-
-    item.nombre +
-
-    "</strong><br>" +
-
-    item.tipo.toUpperCase() +
-
-    " | " +
-
-    item.descripcion +
-
-    "<br>" +
-
-    "Docente: " +
-
-    item.docente +
-
-    "<br>" +
-
-    "Fecha: " +
-
-    item.fecha;
-
-    listaHistorial.appendChild(
-    li
-    );
-
-  });
-
+      listaHistorial.appendChild(li);
+    });
 }
 
 /* =========================
    MENSAJES
 ========================= */
 
-function mostrarMensaje(texto){
+function mostrarMensaje(texto) {
+  const mensaje = document.createElement("div");
 
-  const mensaje =
+  mensaje.innerText = texto;
 
-  document.createElement(
-  "div"
-  );
+  mensaje.style.position = "fixed";
 
-  mensaje.innerText =
-  texto;
+  mensaje.style.top = "20px";
 
-  mensaje.style.position =
-  "fixed";
+  mensaje.style.right = "20px";
 
-  mensaje.style.top =
-  "20px";
+  mensaje.style.background = "#2563eb";
 
-  mensaje.style.right =
-  "20px";
+  mensaje.style.color = "white";
 
-  mensaje.style.background =
-  "#2563eb";
+  mensaje.style.padding = "12px 18px";
 
-  mensaje.style.color =
-  "white";
+  mensaje.style.borderRadius = "12px";
 
-  mensaje.style.padding =
-  "12px 18px";
+  mensaje.style.zIndex = "9999";
 
-  mensaje.style.borderRadius =
-  "12px";
+  mensaje.style.boxShadow = "0 8px 20px rgba(0,0,0,0.2)";
 
-  mensaje.style.zIndex =
-  "9999";
+  document.body.appendChild(mensaje);
 
-  mensaje.style.boxShadow =
-  "0 8px 20px rgba(0,0,0,0.2)";
-
-  document.body.appendChild(
-  mensaje
-  );
-
-  setTimeout(function(){
-
+  setTimeout(function () {
     mensaje.remove();
-
-  },2500);
-
+  }, 2500);
 }
 
 /* =========================
    BOTÓN CERRAR SESIÓN
 ========================= */
 
-const btnCerrarSesion =
-
-document.getElementById(
-"btnCerrarSesion"
-);
+const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
 btnCerrarSesion.addEventListener(
+  "click",
 
-"click",
+  function () {
+    sistema.style.display = "none";
 
-function(){
+    loginContainer.style.display = "flex";
 
-  sistema.style.display =
-  "none";
-
-  loginContainer.style.display =
-  "flex";
-
-  formLogin.reset();
-
-});
+    formLogin.reset();
+  },
+);
 
 /* =========================
    MENÚ LATERAL
 ========================= */
 
-const menuBtns =
+const menuBtns = document.querySelectorAll(".menu-btn");
 
-document.querySelectorAll(
-".menu-btn"
-);
+const contenidoSections = document.querySelectorAll(".contenido-section");
 
-const contenidoSections =
-
-document.querySelectorAll(
-".contenido-section"
-);
-
-menuBtns.forEach(function(btn){
-
+menuBtns.forEach(function (btn) {
   btn.addEventListener(
+    "click",
 
-  "click",
+    function () {
+      const sectionId = btn.dataset.section;
 
-  function(){
+      contenidoSections.forEach(function (sec) {
+        sec.style.display = "none";
+      });
 
-    const sectionId =
+      document.getElementById(sectionId).style.display = "block";
 
-    btn.dataset.section;
+      menuBtns.forEach(function (b) {
+        b.style.background = "rgba(255,255,255,0.12)";
 
-    contenidoSections.forEach(function(sec){
+        b.style.color = "white";
+      });
 
-      sec.style.display =
-      "none";
+      btn.style.background = "white";
 
-    });
-
-    document.getElementById(
-    sectionId
-    ).style.display =
-    "block";
-
-    menuBtns.forEach(function(b){
-
-      b.style.background =
-      "rgba(255,255,255,0.12)";
-
-      b.style.color =
-      "white";
-
-    });
-
-    btn.style.background =
-    "white";
-
-    btn.style.color =
-    "#1e3a8a";
-
-  });
-
+      btn.style.color = "#1e3a8a";
+    },
+  );
 });
 
 /* =========================
    ABRIR DASHBOARD
 ========================= */
 
-document.querySelector(
-
-'[data-section="dashboardSection"]'
-
-).click();
+document.querySelector('[data-section="dashboardSection"]').click();
 /* =========================
    ESTADÍSTICAS
 ========================= */
 
-const tipoEstadistica =
+const tipoEstadistica = document.getElementById("tipoEstadistica");
 
-document.getElementById(
-"tipoEstadistica"
-);
-
-const estadisticasContenido =
-
-document.getElementById(
-"estadisticasContenido"
-);
+const estadisticasContenido = document.getElementById("estadisticasContenido");
 
 /* =========================
    CAMBIO ESTADÍSTICA
 ========================= */
 
 tipoEstadistica.addEventListener(
+  "change",
 
-"change",
-
-function(){
-
-  generarEstadisticas();
-
-});
+  function () {
+    generarEstadisticas();
+  },
+);
 
 /* =========================
    GENERAR ESTADÍSTICAS
 ========================= */
 
-function generarEstadisticas(){
+function generarEstadisticas() {
+  estadisticasContenido.innerHTML = "";
 
-  estadisticasContenido.innerHTML =
-  "";
+  let registros = [...historial];
 
-  let registros =
-
-  [...historial];
-
-  const hoy =
-  new Date();
+  const hoy = new Date();
 
   /* =========================
      SEMANAL
   ========================= */
 
-  if(
-    tipoEstadistica.value ===
-    "semana"
-  ){
+  if (tipoEstadistica.value === "semana") {
+    registros = registros.filter(function (r) {
+      const fecha = new Date(r.fecha);
 
-    registros = registros.filter(
-    function(r){
-
-      const fecha =
-      new Date(r.fecha);
-
-      const diferencia =
-
-      (hoy - fecha)
-
-      /
-
-      (1000*60*60*24);
+      const diferencia = (hoy - fecha) / (1000 * 60 * 60 * 24);
 
       return diferencia <= 7;
-
     });
-
   }
 
   /* =========================
      MENSUAL
   ========================= */
 
-  if(
-    tipoEstadistica.value ===
-    "mes"
-  ){
+  if (tipoEstadistica.value === "mes") {
+    registros = registros.filter(function (r) {
+      const fecha = new Date(r.fecha);
 
-    registros = registros.filter(
-    function(r){
-
-      const fecha =
-      new Date(r.fecha);
-
-      const diferencia =
-
-      (hoy - fecha)
-
-      /
-
-      (1000*60*60*24);
+      const diferencia = (hoy - fecha) / (1000 * 60 * 60 * 24);
 
       return diferencia <= 30;
-
     });
-
   }
 
-  let html =
+  let html = '<table class="tabla-estadisticas">';
 
-  '<table class="tabla-estadisticas">';
+  html += "<tr>";
 
-  html +=
-  "<tr>";
+  html += "<th>Grado</th>";
 
-  html +=
-  "<th>Grado</th>";
+  html += "<th>Deméritos</th>";
 
-  html +=
-  "<th>Deméritos</th>";
+  html += "<th>Redenciones</th>";
 
-  html +=
-  "<th>Redenciones</th>";
+  html += "<th>Reconocimientos</th>";
 
-  html +=
-  "<th>Reconocimientos</th>";
+  html += "<th>Total</th>";
 
-  html +=
-  "<th>Total</th>";
+  html += "</tr>";
 
-  html +=
-  "</tr>";
-
-  const grados =
-
-  ["4°","5°","6°","7°","8°","9°"];
+  const grados = ["4°", "5°", "6°", "7°", "8°", "9°"];
 
   let totalGeneralDemeritos = 0;
   let totalGeneralRedenciones = 0;
   let totalGeneralReconocimientos = 0;
   let totalGeneral = 0;
 
-  grados.forEach(function(grado){
-
+  grados.forEach(function (grado) {
     let demeritos = 0;
     let redenciones = 0;
     let reconocimientos = 0;
 
-    registros.forEach(function(item){
-
-      if(item.grado === grado){
-
-        if(
-          item.tipo ===
-          "demerito"
-        ){
-
+    registros.forEach(function (item) {
+      if (item.grado === grado) {
+        if (item.tipo === "demerito") {
           demeritos++;
-
         }
 
-        if(
-          item.tipo ===
-          "redencion"
-        ){
-
+        if (item.tipo === "redencion") {
           redenciones++;
-
         }
 
-        if(
-          item.tipo ===
-          "reconocimiento"
-        ){
-
+        if (item.tipo === "reconocimiento") {
           reconocimientos++;
-
         }
-
       }
-
     });
 
-    const total =
+    const total = demeritos - redenciones;
 
-    demeritos
-    -
-    redenciones;
+    totalGeneralDemeritos += demeritos;
 
-    totalGeneralDemeritos +=
-    demeritos;
+    totalGeneralRedenciones += redenciones;
 
-    totalGeneralRedenciones +=
-    redenciones;
+    totalGeneralReconocimientos += reconocimientos;
 
-    totalGeneralReconocimientos +=
-    reconocimientos;
+    totalGeneral += total;
 
-    totalGeneral +=
-    total;
+    html += "<tr>";
 
-    html +=
-    "<tr>";
+    html += "<td>" + grado + "</td>";
 
-    html +=
-    "<td>" +
-    grado +
-    "</td>";
+    html += "<td>" + demeritos + "</td>";
 
-    html +=
-    "<td>" +
-    demeritos +
-    "</td>";
+    html += "<td>" + redenciones + "</td>";
 
-    html +=
-    "<td>" +
-    redenciones +
-    "</td>";
+    html += "<td>" + reconocimientos + "</td>";
 
-    html +=
-    "<td>" +
-    reconocimientos +
-    "</td>";
+    html += "<td>" + total + "</td>";
 
-    html +=
-    "<td>" +
-    total +
-    "</td>";
-
-    html +=
-    "</tr>";
-
+    html += "</tr>";
   });
 
   /* =========================
      TOTAL GENERAL
   ========================= */
 
-  html +=
+  html += '<tr class="total-general">';
 
-  '<tr class="total-general">';
+  html += "<td>TOTAL GENERAL</td>";
 
-  html +=
-  "<td>TOTAL GENERAL</td>";
+  html += "<td>" + totalGeneralDemeritos + "</td>";
 
-  html +=
-  "<td>" +
-  totalGeneralDemeritos +
-  "</td>";
+  html += "<td>" + totalGeneralRedenciones + "</td>";
 
-  html +=
-  "<td>" +
-  totalGeneralRedenciones +
-  "</td>";
+  html += "<td>" + totalGeneralReconocimientos + "</td>";
 
-  html +=
-  "<td>" +
-  totalGeneralReconocimientos +
-  "</td>";
+  html += "<td>" + totalGeneral + "</td>";
 
-  html +=
-  "<td>" +
-  totalGeneral +
-  "</td>";
+  html += "</tr>";
 
-  html +=
-  "</tr>";
+  html += "</table>";
 
-  html +=
-  "</table>";
-
-  estadisticasContenido.innerHTML =
-  html;
-
+  estadisticasContenido.innerHTML = html;
 }
 
 /* =========================
    SEGUIMIENTO POR GRADOS
 ========================= */
 
-const contenidoGrado =
+const contenidoGrado = document.getElementById("contenidoGrado");
 
-document.getElementById(
-"contenidoGrado"
-);
-
-const gradoBtns =
-
-document.querySelectorAll(
-".grado-btn"
-);
+const gradoBtns = document.querySelectorAll(".grado-btn");
 
 /* =========================
    CLICK GRADOS
 ========================= */
 document.addEventListener(
+  "click",
 
-"click",
+  function (e) {
+    if (e.target.classList.contains("grado-btn")) {
+      gradoBtns.forEach(function (b) {
+        b.classList.remove("activo");
+      });
 
-function(e){
+      e.target.classList.add("activo");
 
-  if(
-
-    e.target.classList.contains(
-    "grado-btn"
-    )
-
-  ){
-
-    gradoBtns.forEach(function(b){
-
-      b.classList.remove(
-      "activo"
-      );
-
-    });
-
-    e.target.classList.add(
-    "activo"
-    );
-
-    mostrarGrado(
-    e.target.textContent.trim()
-    );
-
-  }
-
-});
+      mostrarGrado(e.target.textContent.trim());
+    }
+  },
+);
 /* =========================
    MOSTRAR GRADO
 ========================= */
 
-function mostrarGrado(grado){
+function mostrarGrado(grado) {
+  let html = '<table class="tabla-grados">';
 
-  let html =
+  html += "<tr>";
 
-  '<table class="tabla-grados">';
+  html += "<th>Estudiante</th>";
 
-  html +=
-  "<tr>";
+  html += "<th>Deméritos</th>";
 
-  html +=
-  "<th>Estudiante</th>";
+  html += "<th>Redenciones</th>";
 
-  html +=
-  "<th>Deméritos</th>";
+  html += "<th>Reconocimientos</th>";
 
-  html +=
-  "<th>Redenciones</th>";
+  html += "<th>Total</th>";
 
-  html +=
-  "<th>Reconocimientos</th>";
+  html += "<th>Alerta</th>";
 
-  html +=
-  "<th>Total</th>";
+  html += "</tr>";
 
-  html +=
-  "<th>Alerta</th>";
-
-  html +=
-  "</tr>";
-
-  estudiantes.forEach(function(estudiante){
-
-    if(
-      estudiante.grado ===
-      grado
-    ){
-
+  estudiantes.forEach(function (estudiante) {
+    if (estudiante.grado === grado) {
       let demeritos = 0;
       let redenciones = 0;
       let reconocimientos = 0;
 
-      historial.forEach(function(item){
-
-        if(
-          item.estudianteId ===
-          estudiante.id
-        ){
-
-          if(
-            item.tipo ===
-            "demerito"
-          ){
-
+      historial.forEach(function (item) {
+        if (item.estudianteId === estudiante.id) {
+          if (item.tipo === "demerito") {
             demeritos++;
-
           }
 
-          if(
-            item.tipo ===
-            "redencion"
-          ){
-
+          if (item.tipo === "redencion") {
             redenciones++;
-
           }
 
-          if(
-            item.tipo ===
-            "reconocimiento"
-          ){
-
+          if (item.tipo === "reconocimiento") {
             reconocimientos++;
-
           }
-
         }
-
       });
 
-      const total =
+      const total = demeritos - redenciones;
 
-      demeritos
-      -
-      redenciones;
+      let alerta = "NORMAL";
 
-      let alerta =
-      "NORMAL";
-
-      if(total >= 3){
+      if (total >= 3) {
         alerta = "VERDE";
       }
 
-      if(total >= 6){
+      if (total >= 6) {
         alerta = "AMARILLO";
       }
 
-      if(total >= 10){
+      if (total >= 10) {
         alerta = "NARANJA";
       }
 
-      if(total >= 15){
+      if (total >= 15) {
         alerta = "ROJO";
       }
 
-      html +=
-      "<tr>";
+      html += "<tr>";
 
-      html +=
-      "<td>" +
-      estudiante.nombre +
-      "</td>";
+      html += "<td>" + estudiante.nombre + "</td>";
 
-      html +=
-      "<td>" +
-      demeritos +
-      "</td>";
+      html += "<td>" + demeritos + "</td>";
 
-      html +=
-      "<td>" +
-      redenciones +
-      "</td>";
+      html += "<td>" + redenciones + "</td>";
 
-      html +=
-      "<td>" +
-      reconocimientos +
-      "</td>";
+      html += "<td>" + reconocimientos + "</td>";
 
-      html +=
-      "<td>" +
-      total +
-      "</td>";
+      html += "<td>" + total + "</td>";
 
-      html +=
-      "<td>" +
-      alerta +
-      "</td>";
+      html += "<td>" + alerta + "</td>";
 
-      html +=
-      "</tr>";
-
+      html += "</tr>";
     }
-
   });
 
-  html +=
-  "</table>";
+  html += "</table>";
 
-  contenidoGrado.innerHTML =
-  html;
-
+  contenidoGrado.innerHTML = html;
 }
 
 /* =========================
    INICIAR SISTEMA
 ========================= */
 
-async function iniciarSistema(){
+async function iniciarSistema() {
+  setInterval(async function () {
+    await cargarHistorial();
 
-  setInterval(async function(){
-
-  await cargarHistorial();
-
-  actualizarSistemaCompleto();
-
-},3000);
+    actualizarSistemaCompleto();
+  }, 3000);
   actualizarDashboard();
 
   mostrarAlertas();
@@ -2263,7 +1368,6 @@ async function iniciarSistema(){
   mostrarHistorialGeneral();
 
   cargarBuscadorFicha();
-
 }
 
 iniciarSistema();
@@ -2271,184 +1375,112 @@ iniciarSistema();
    FICHA + FORMULARIO JUNTOS
 ========================= */
 
-const fichaSection =
+const fichaSection = document.getElementById("fichaSection");
 
-document.getElementById(
-"fichaSection"
-);
-
-const accionSection =
-
-document.getElementById(
-"accionSection"
-);
+const accionSection = document.getElementById("accionSection");
 
 /* =========================
    CREAR CONTENEDOR
 ========================= */
 
-const fichaAccionGrid =
+const fichaAccionGrid = document.createElement("div");
 
-document.createElement(
-"div"
-);
-
-fichaAccionGrid.className =
-"ficha-accion-grid";
+fichaAccionGrid.className = "ficha-accion-grid";
 
 /* =========================
    MOVER SECCIONES
 ========================= */
 
-if(
-  fichaSection
-  &&
-  accionSection
-){
-
+if (fichaSection && accionSection) {
   fichaSection.parentNode.insertBefore(
-
     fichaAccionGrid,
 
-    fichaSection
-
+    fichaSection,
   );
 
-  fichaAccionGrid.appendChild(
-  fichaSection
-  );
+  fichaAccionGrid.appendChild(fichaSection);
 
-  fichaAccionGrid.appendChild(
-  accionSection
-  );
-
+  fichaAccionGrid.appendChild(accionSection);
 }
 
 /* =========================
    MOSTRAR JUNTOS
 ========================= */
 
-const btnFicha =
+const btnFicha = document.querySelector('[data-section="fichaSection"]');
 
-document.querySelector(
-'[data-section="fichaSection"]'
-);
-
-if(btnFicha){
-
+if (btnFicha) {
   btnFicha.addEventListener(
+    "click",
 
-  "click",
+    function () {
+      contenidoSections.forEach(function (sec) {
+        sec.style.display = "none";
+      });
 
-  function(){
+      fichaSection.style.display = "block";
 
-    contenidoSections.forEach(function(sec){
-
-      sec.style.display =
-      "none";
-
-    });
-
-    fichaSection.style.display =
-    "block";
-
-    accionSection.style.display =
-    "block";
-
-  });
-
+      accionSection.style.display = "block";
+    },
+  );
 }
 /* =========================
    FECHA ACTUAL AUTOMÁTICA
 ========================= */
 
 window.addEventListener(
+  "load",
 
-"load",
+  function () {
+    const hoy = new Date();
 
-function(){
+    const año = hoy.getFullYear();
 
-  const hoy =
+    let mes = hoy.getMonth() + 1;
 
-  new Date();
+    let dia = hoy.getDate();
 
-  const año =
-  hoy.getFullYear();
+    if (mes < 10) {
+      mes = "0" + mes;
+    }
 
-  let mes =
+    if (dia < 10) {
+      dia = "0" + dia;
+    }
 
-  hoy.getMonth() + 1;
-
-  let dia =
-  hoy.getDate();
-
-  if(mes < 10){
-
-    mes =
-    "0" + mes;
-
-  }
-
-  if(dia < 10){
-
-    dia =
-    "0" + dia;
-
-  }
-
-  fechaAccion.value =
-
-  año +
-  "-" +
-  mes +
-  "-" +
-  dia;
-
-});
+    fechaAccion.value = año + "-" + mes + "-" + dia;
+  },
+);
 
 /* =========================
    ENTER EN BUSCADOR
 ========================= */
 
 buscarFicha.addEventListener(
+  "keypress",
 
-"keypress",
-
-function(e){
-
-  if(
-    e.key ===
-    "Enter"
-  ){
-
-    e.preventDefault();
-
-  }
-
-});
+  function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+    }
+  },
+);
 
 /* =========================
    ORDENAR HISTORIAL
 ========================= */
 
-function ordenarHistorial(){
-
-  historial.sort(function(a,b){
-
-    return new Date(b.fecha)
-    -
-    new Date(a.fecha);
-
+function ordenarHistorial() {
+  historial.sort(function (a, b) {
+    return new Date(b.fecha) - new Date(a.fecha);
   });
-
 }
 
 /* =========================
    ACTUALIZAR TODO
 ========================= */
 
-function actualizarTodo(){
-
+function actualizarTodo() {
   ordenarHistorial();
 
   actualizarDashboard();
@@ -2459,17 +1491,9 @@ function actualizarTodo(){
 
   generarEstadisticas();
 
-  if(
-    buscarFicha.value !==
-    ""
-  ){
-
-    buscarFicha.dispatchEvent(
-    new Event("input")
-    );
-
+  if (buscarFicha.value !== "") {
+    buscarFicha.dispatchEvent(new Event("input"));
   }
-
 }
 
 /* =========================
@@ -2493,16 +1517,8 @@ actualizarTodo();
    MENSAJE BIENVENIDA
 ========================= */
 
-function mostrarBienvenida(){
-
-  mostrarMensaje(
-
-    "Bienvenido(a) " +
-
-    usuarioActual
-
-  );
-
+function mostrarBienvenida() {
+  mostrarMensaje("Bienvenido(a) " + usuarioActual);
 }
 
 /* =========================
@@ -2526,23 +1542,16 @@ mostrarBienvenida();
    SCROLL SUAVE
 ========================= */
 
-document.documentElement.style.scrollBehavior =
-"smooth";
+document.documentElement.style.scrollBehavior = "smooth";
 
 /* =========================
    FILTRO RÁPIDO GRADOS
 ========================= */
 
-function limpiarBotonesGrado(){
-
-  gradoBtns.forEach(function(btn){
-
-    btn.classList.remove(
-    "activo"
-    );
-
+function limpiarBotonesGrado() {
+  gradoBtns.forEach(function (btn) {
+    btn.classList.remove("activo");
   });
-
 }
 
 /* =========================
@@ -2550,223 +1559,152 @@ function limpiarBotonesGrado(){
 ========================= */
 
 btnCerrarSesion.addEventListener(
+  "click",
 
-"click",
+  function () {
+    buscarFicha.value = "";
 
-function(){
+    contenidoFicha.innerHTML = "<p>Seleccione un estudiante</p>";
 
-  buscarFicha.value = "";
+    formAccion.reset();
 
-  contenidoFicha.innerHTML =
+    fechaAccion.value = "";
 
-  "<p>Seleccione un estudiante</p>";
+    limpiarBotonesGrado();
 
-  formAccion.reset();
-
-  fechaAccion.value = "";
-
-  limpiarBotonesGrado();
-
-  contenidoGrado.innerHTML =
-
-  "<p>Seleccione un grado</p>";
-
-});
+    contenidoGrado.innerHTML = "<p>Seleccione un grado</p>";
+  },
+);
 
 /* =========================
    ACTUALIZAR AL CARGAR
 ========================= */
 
 window.addEventListener(
+  "load",
 
-"load",
-
-function(){
-
-  actualizarTodo();
-
-});
+  function () {
+    actualizarTodo();
+  },
+);
 /* =========================
    BÚSQUEDA INTELIGENTE
 ========================= */
 
 buscarFicha.addEventListener(
+  "keyup",
 
-"keyup",
+  function () {
+    const texto = buscarFicha.value.trim().toLowerCase();
 
-function(){
+    if (texto === "") {
+      contenidoFicha.innerHTML = "<p>Seleccione un estudiante</p>";
 
-  const texto =
+      return;
+    }
 
-  buscarFicha.value
-  .trim()
-  .toLowerCase();
+    const coincidencias = estudiantes.filter(function (estudiante) {
+      return estudiante.nombre.toLowerCase().includes(texto);
+    });
 
-  if(texto === ""){
+    if (coincidencias.length === 1) {
+      buscarFicha.value = coincidencias[0].nombre;
 
-    contenidoFicha.innerHTML =
-
-    "<p>Seleccione un estudiante</p>";
-
-    return;
-
-  }
-
-  const coincidencias =
-
-  estudiantes.filter(function(estudiante){
-
-    return estudiante.nombre
-    .toLowerCase()
-    .includes(texto);
-
-  });
-
-  if(
-    coincidencias.length === 1
-  ){
-
-    buscarFicha.value =
-
-    coincidencias[0].nombre;
-
-    buscarFicha.dispatchEvent(
-    new Event("input")
-    );
-
-  }
-
-});
+      buscarFicha.dispatchEvent(new Event("input"));
+    }
+  },
+);
 
 /* =========================
    RESALTAR ALERTAS
 ========================= */
 
-function obtenerClaseAlerta(total){
-
-  if(total >= 15){
+function obtenerClaseAlerta(total) {
+  if (total >= 15) {
     return "alerta-roja";
   }
 
-  if(total >= 10){
+  if (total >= 10) {
     return "alerta-naranja";
   }
 
-  if(total >= 6){
+  if (total >= 6) {
     return "alerta-amarilla";
   }
 
-  if(total >= 3){
+  if (total >= 3) {
     return "alerta-verde";
   }
 
   return "";
-
 }
 
 /* =========================
    EXPORTAR RESUMEN TEXTO
 ========================= */
 
-function generarResumenTexto(){
+function generarResumenTexto() {
+  let texto = "=== RESUMEN GENERAL ===\n\n";
 
-  let texto =
-
-  "=== RESUMEN GENERAL ===\n\n";
-
-  estudiantes.forEach(function(estudiante){
-
+  estudiantes.forEach(function (estudiante) {
     let demeritos = 0;
     let redenciones = 0;
     let reconocimientos = 0;
 
-    historial.forEach(function(item){
-
-      if(
-        item.estudianteId ===
-        estudiante.id
-      ){
-
-        if(item.tipo === "demerito"){
+    historial.forEach(function (item) {
+      if (item.estudianteId === estudiante.id) {
+        if (item.tipo === "demerito") {
           demeritos++;
         }
 
-        if(item.tipo === "redencion"){
+        if (item.tipo === "redencion") {
           redenciones++;
         }
 
-        if(item.tipo === "reconocimiento"){
+        if (item.tipo === "reconocimiento") {
           reconocimientos++;
         }
-
       }
-
     });
 
-    const total =
-
-    demeritos
-    -
-    redenciones;
+    const total = demeritos - redenciones;
 
     texto +=
-
-    estudiante.nombre +
-    " | " +
-
-    estudiante.grado +
-    " | D:" +
-
-    demeritos +
-    " | R:" +
-
-    redenciones +
-    " | REC:" +
-
-    reconocimientos +
-    " | TOTAL:" +
-
-    total +
-    "\n";
-
+      estudiante.nombre +
+      " | " +
+      estudiante.grado +
+      " | D:" +
+      demeritos +
+      " | R:" +
+      redenciones +
+      " | REC:" +
+      reconocimientos +
+      " | TOTAL:" +
+      total +
+      "\n";
   });
 
   return texto;
-
 }
 
 /* =========================
    BOTÓN EXPORTAR
 ========================= */
 
-const btnExportar =
+const btnExportar = document.createElement("button");
 
-document.createElement(
-"button"
-);
+btnExportar.innerText = "Exportar resumen";
 
-btnExportar.innerText =
-"Exportar resumen";
-
-btnExportar.style.marginBottom =
-"10px";
+btnExportar.style.marginBottom = "10px";
 
 /* =========================
    AGREGAR BOTÓN
 ========================= */
 
-const dashboardSection =
+const dashboardSection = document.getElementById("dashboardSection");
 
-document.getElementById(
-"dashboardSection"
-);
-
-if(dashboardSection){
-
-  dashboardSection.prepend(
-  btnExportar
-  );
-
+if (dashboardSection) {
+  dashboardSection.prepend(btnExportar);
 }
 
 /* =========================
@@ -2774,326 +1712,191 @@ if(dashboardSection){
 ========================= */
 
 btnExportar.addEventListener(
+  "click",
 
-"click",
+  function () {
+    const contenido = generarResumenTexto();
 
-function(){
+    const blob = new Blob([contenido], { type: "text/plain" });
 
-  const contenido =
+    const enlace = document.createElement("a");
 
-  generarResumenTexto();
+    enlace.href = URL.createObjectURL(blob);
 
-  const blob =
+    enlace.download = "resumen_educonduct.txt";
 
-  new Blob(
-  [contenido],
-  { type:"text/plain" }
-  );
+    enlace.click();
 
-  const enlace =
-
-  document.createElement(
-  "a"
-  );
-
-  enlace.href =
-
-  URL.createObjectURL(
-  blob
-  );
-
-  enlace.download =
-  "resumen_educonduct.txt";
-
-  enlace.click();
-
-  mostrarMensaje(
-  "Resumen exportado"
-  );
-
-});
+    mostrarMensaje("Resumen exportado");
+  },
+);
 
 /* =========================
    ATAJO CTRL + B
 ========================= */
 
 document.addEventListener(
+  "keydown",
 
-"keydown",
+  function (e) {
+    if (e.ctrlKey && e.key.toLowerCase() === "b") {
+      e.preventDefault();
 
-function(e){
-
-  if(
-    e.ctrlKey
-    &&
-    e.key.toLowerCase() ===
-    "b"
-  ){
-
-    e.preventDefault();
-
-    buscarFicha.focus();
-
-  }
-
-});
+      buscarFicha.focus();
+    }
+  },
+);
 
 /* =========================
    ATAJO CTRL + G
 ========================= */
 
 document.addEventListener(
+  "keydown",
 
-"keydown",
+  function (e) {
+    if (e.ctrlKey && e.key.toLowerCase() === "g") {
+      e.preventDefault();
 
-function(e){
-
-  if(
-    e.ctrlKey
-    &&
-    e.key.toLowerCase() ===
-    "g"
-  ){
-
-    e.preventDefault();
-
-    document.querySelector(
-    '[data-section="gradoSection"]'
-    ).click();
-
-  }
-
-});
+      document.querySelector('[data-section="gradoSection"]').click();
+    }
+  },
+);
 
 /* =========================
    ATAJO CTRL + D
 ========================= */
 
 document.addEventListener(
+  "keydown",
 
-"keydown",
+  function (e) {
+    if (e.ctrlKey && e.key.toLowerCase() === "d") {
+      e.preventDefault();
 
-function(e){
-
-  if(
-    e.ctrlKey
-    &&
-    e.key.toLowerCase() ===
-    "d"
-  ){
-
-    e.preventDefault();
-
-    document.querySelector(
-    '[data-section="dashboardSection"]'
-    ).click();
-
-  }
-
-});
+      document.querySelector('[data-section="dashboardSection"]').click();
+    }
+  },
+);
 /* =========================
    CONTADOR TIEMPO REAL
 ========================= */
 
-function contarAccionesEstudiante(id){
-
+function contarAccionesEstudiante(id) {
   let demeritos = 0;
   let redenciones = 0;
   let reconocimientos = 0;
 
-  historial.forEach(function(item){
-
-    if(
-      item.estudianteId === id
-    ){
-
-      if(
-        item.tipo ===
-        "demerito"
-      ){
-
+  historial.forEach(function (item) {
+    if (item.estudianteId === id) {
+      if (item.tipo === "demerito") {
         demeritos++;
-
       }
 
-      if(
-        item.tipo ===
-        "redencion"
-      ){
-
+      if (item.tipo === "redencion") {
         redenciones++;
-
       }
 
-      if(
-        item.tipo ===
-        "reconocimiento"
-      ){
-
+      if (item.tipo === "reconocimiento") {
         reconocimientos++;
-
       }
-
     }
-
   });
 
   return {
+    demeritos: demeritos,
 
-    demeritos:
-    demeritos,
+    redenciones: redenciones,
 
-    redenciones:
-    redenciones,
+    reconocimientos: reconocimientos,
 
-    reconocimientos:
-    reconocimientos,
-
-    total:
-    demeritos - redenciones
-
+    total: demeritos - redenciones,
   };
-
 }
 
 /* =========================
    TOP ESTUDIANTES
 ========================= */
 
-function obtenerTopEstudiantes(){
-
+function obtenerTopEstudiantes() {
   let lista = [];
 
-  estudiantes.forEach(function(estudiante){
-
-    const datos =
-
-    contarAccionesEstudiante(
-    estudiante.id
-    );
+  estudiantes.forEach(function (estudiante) {
+    const datos = contarAccionesEstudiante(estudiante.id);
 
     lista.push({
+      nombre: estudiante.nombre,
 
-      nombre:
-      estudiante.nombre,
+      grado: estudiante.grado,
 
-      grado:
-      estudiante.grado,
-
-      total:
-      datos.total
-
+      total: datos.total,
     });
-
   });
 
-  lista.sort(function(a,b){
-
+  lista.sort(function (a, b) {
     return b.total - a.total;
-
   });
 
   return lista
-.filter(function(item){
-
-  return item.total > 0;
-
-})
-.slice(0,5);
+    .filter(function (item) {
+      return item.total > 0;
+    })
+    .slice(0, 5);
 }
 
 /* =========================
    MOSTRAR TOP
 ========================= */
 
-function mostrarTopEstudiantes(){
+function mostrarTopEstudiantes() {
+  const top = obtenerTopEstudiantes();
 
-  const top =
+  let html = '<div class="card">';
 
-  obtenerTopEstudiantes();
+  html += "<h2>Top seguimiento conductual</h2>";
 
-  let html =
+  html += "<ul>";
 
-  '<div class="card">';
-
-  html +=
-  "<h2>Top seguimiento conductual</h2>";
-
-  html +=
-  "<ul>";
-
-  top.forEach(function(item){
-
+  top.forEach(function (item) {
     html +=
-
-    "<li>" +
-
-    item.nombre +
-
-    " | " +
-
-    item.grado +
-
-    " | Total: " +
-
-    item.total +
-
-    "</li>";
-
+      "<li>" +
+      item.nombre +
+      " | " +
+      item.grado +
+      " | Total: " +
+      item.total +
+      "</li>";
   });
 
-  html +=
-  "</ul>";
+  html += "</ul>";
 
-  html +=
-  "</div>";
+  html += "</div>";
 
-  const dashboardSection =
+  const dashboardSection = document.getElementById("dashboardSection");
 
-  document.getElementById(
-  "dashboardSection"
-  );
+  const topExistente = document.getElementById("topConductual");
 
-  const topExistente =
-
-  document.getElementById(
-  "topConductual"
-  );
-
-  if(topExistente){
-
+  if (topExistente) {
     topExistente.remove();
-
   }
 
-  const div =
+  const div = document.createElement("div");
 
-  document.createElement(
-  "div"
-  );
+  div.id = "topConductual";
 
-  div.id =
-  "topConductual";
+  div.innerHTML = html;
 
-  div.innerHTML =
-  html;
-
-  dashboardSection.appendChild(
-  div
-  );
-
+  dashboardSection.appendChild(div);
 }
 
 /* =========================
    ACTUALIZAR TODO MEJORADO
 ========================= */
 
-function actualizarTodoCompleto(){
-
+function actualizarTodoCompleto() {
   actualizarTodo();
 
   mostrarTopEstudiantes();
-
 }
 
 /* =========================
@@ -3116,19 +1919,14 @@ EN TODO EL SCRIPT
    SONIDO GUARDADO
 ========================= */
 
-function sonidoGuardado(){
-
-  const audio =
-
-  new Audio(
-  "https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"
+function sonidoGuardado() {
+  const audio = new Audio(
+    "https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg",
   );
 
-  audio.volume =
-  0.2;
+  audio.volume = 0.2;
 
   audio.play();
-
 }
 
 /* =========================
@@ -3152,34 +1950,20 @@ sonidoGuardado();
    VALIDAR DESCRIPCIÓN
 ========================= */
 
-function validarFormulario(){
-
-  if(
-    tipoAccion.value === ""
-  ){
-
-    alert(
-    "Seleccione tipo de acción"
-    );
+function validarFormulario() {
+  if (tipoAccion.value === "") {
+    alert("Seleccione tipo de acción");
 
     return false;
-
   }
 
-  if(
-    descripcionAccion.value === ""
-  ){
-
-    alert(
-    "Seleccione descripción"
-    );
+  if (descripcionAccion.value === "") {
+    alert("Seleccione descripción");
 
     return false;
-
   }
 
   return true;
-
 }
 
 /* =========================
@@ -3203,39 +1987,20 @@ if(!validarFormulario()){
    MOSTRAR DOCENTE ACTIVO
 ========================= */
 
-function mostrarDocenteActivo(){
+function mostrarDocenteActivo() {
+  const div = document.createElement("div");
 
-  const div =
+  div.innerHTML = "<strong>Docente activo:</strong> " + usuarioActual;
 
-  document.createElement(
-  "div"
-  );
+  div.style.marginBottom = "10px";
 
-  div.innerHTML =
+  div.style.fontSize = "12px";
 
-  "<strong>Docente activo:</strong> " +
+  div.style.color = "#1e3a8a";
 
-  usuarioActual;
+  const accionSection = document.getElementById("accionSection");
 
-  div.style.marginBottom =
-  "10px";
-
-  div.style.fontSize =
-  "12px";
-
-  div.style.color =
-  "#1e3a8a";
-
-  const accionSection =
-
-  document.getElementById(
-  "accionSection"
-  );
-
-  accionSection.prepend(
-  div
-  );
-
+  accionSection.prepend(div);
 }
 
 /* =========================
@@ -3258,274 +2023,160 @@ mostrarDocenteActivo();
    FINAL
 ========================= */
 
-console.log(
-"EduConduct iniciado correctamente"
-);
+console.log("EduConduct iniciado correctamente");
 /* =========================
    FILTRO POR DOCENTE
 ========================= */
 
-function obtenerAccionesDocente(nombreDocente){
-
-  return historial.filter(function(item){
-
-    return item.docente ===
-    nombreDocente;
-
+function obtenerAccionesDocente(nombreDocente) {
+  return historial.filter(function (item) {
+    return item.docente === nombreDocente;
   });
-
 }
 
 /* =========================
    PANEL DOCENTE
 ========================= */
 
-function mostrarPanelDocente(){
-
-  const acciones =
-
-  obtenerAccionesDocente(
-  usuarioActual
-  );
+function mostrarPanelDocente() {
+  const acciones = obtenerAccionesDocente(usuarioActual);
 
   let demeritos = 0;
   let redenciones = 0;
   let reconocimientos = 0;
 
-  acciones.forEach(function(item){
-
-    if(item.tipo === "demerito"){
+  acciones.forEach(function (item) {
+    if (item.tipo === "demerito") {
       demeritos++;
     }
 
-    if(item.tipo === "redencion"){
+    if (item.tipo === "redencion") {
       redenciones++;
     }
 
-    if(item.tipo === "reconocimiento"){
+    if (item.tipo === "reconocimiento") {
       reconocimientos++;
     }
-
   });
 
-  const total =
-
-  demeritos
-  -
-  redenciones;
+  const total = demeritos - redenciones;
 
   const html =
+    '<div class="card" id="panelDocente">' +
+    "<h2>Resumen del docente</h2>" +
+    "<p><strong>Docente:</strong> " +
+    usuarioActual +
+    "</p>" +
+    "<p><strong>Deméritos asignados:</strong> " +
+    demeritos +
+    "</p>" +
+    "<p><strong>Redenciones:</strong> " +
+    redenciones +
+    "</p>" +
+    "<p><strong>Reconocimientos:</strong> " +
+    reconocimientos +
+    "</p>" +
+    "<p><strong>Total:</strong> " +
+    total +
+    "</p>" +
+    "</div>";
 
-  '<div class="card" id="panelDocente">' +
+  const dashboardSection = document.getElementById("dashboardSection");
 
-  '<h2>Resumen del docente</h2>' +
+  const panelExistente = document.getElementById("panelDocente");
 
-  '<p><strong>Docente:</strong> ' +
-
-  usuarioActual +
-
-  '</p>' +
-
-  '<p><strong>Deméritos asignados:</strong> ' +
-
-  demeritos +
-
-  '</p>' +
-
-  '<p><strong>Redenciones:</strong> ' +
-
-  redenciones +
-
-  '</p>' +
-
-  '<p><strong>Reconocimientos:</strong> ' +
-
-  reconocimientos +
-
-  '</p>' +
-
-  '<p><strong>Total:</strong> ' +
-
-  total +
-
-  '</p>' +
-
-  '</div>';
-
-  const dashboardSection =
-
-  document.getElementById(
-  "dashboardSection"
-  );
-
-  const panelExistente =
-
-  document.getElementById(
-  "panelDocente"
-  );
-
-  if(panelExistente){
-
+  if (panelExistente) {
     panelExistente.remove();
-
   }
 
-  const div =
+  const div = document.createElement("div");
 
-  document.createElement(
-  "div"
-  );
+  div.innerHTML = html;
 
-  div.innerHTML =
-  html;
-
-  dashboardSection.appendChild(
-  div.firstChild
-  );
-
+  dashboardSection.appendChild(div.firstChild);
 }
 
 /* =========================
    ESTUDIANTES CRÍTICOS
 ========================= */
 
-function obtenerEstudiantesCriticos(){
-
+function obtenerEstudiantesCriticos() {
   let lista = [];
 
-  estudiantes.forEach(function(estudiante){
+  estudiantes.forEach(function (estudiante) {
+    const datos = contarAccionesEstudiante(estudiante.id);
 
-    const datos =
-
-    contarAccionesEstudiante(
-    estudiante.id
-    );
-
-    if(datos.total >= 10){
-
+    if (datos.total >= 10) {
       lista.push({
+        nombre: estudiante.nombre,
 
-        nombre:
-        estudiante.nombre,
+        grado: estudiante.grado,
 
-        grado:
-        estudiante.grado,
-
-        total:
-        datos.total
-
+        total: datos.total,
       });
-
     }
-
   });
 
   return lista;
-
 }
 
 /* =========================
    MOSTRAR CRÍTICOS
 ========================= */
 
-function mostrarCriticos(){
+function mostrarCriticos() {
+  const lista = obtenerEstudiantesCriticos();
 
-  const lista =
+  let html = '<div class="card" id="panelCriticos">';
 
-  obtenerEstudiantesCriticos();
+  html += "<h2>Estudiantes críticos</h2>";
 
-  let html =
+  if (lista.length === 0) {
+    html += "<p>No hay estudiantes críticos</p>";
+  } else {
+    html += "<ul>";
 
-  '<div class="card" id="panelCriticos">';
-
-  html +=
-  "<h2>Estudiantes críticos</h2>";
-
-  if(lista.length === 0){
-
-    html +=
-    "<p>No hay estudiantes críticos</p>";
-
-  }
-
-  else{
-
-    html +=
-    "<ul>";
-
-    lista.forEach(function(item){
-
+    lista.forEach(function (item) {
       html +=
-
-      "<li>" +
-
-      item.nombre +
-
-      " | " +
-
-      item.grado +
-
-      " | Total: " +
-
-      item.total +
-
-      "</li>";
-
+        "<li>" +
+        item.nombre +
+        " | " +
+        item.grado +
+        " | Total: " +
+        item.total +
+        "</li>";
     });
 
-    html +=
-    "</ul>";
-
+    html += "</ul>";
   }
 
-  html +=
-  "</div>";
+  html += "</div>";
 
-  const dashboardSection =
+  const dashboardSection = document.getElementById("dashboardSection");
 
-  document.getElementById(
-  "dashboardSection"
-  );
+  const panelExistente = document.getElementById("panelCriticos");
 
-  const panelExistente =
-
-  document.getElementById(
-  "panelCriticos"
-  );
-
-  if(panelExistente){
-
+  if (panelExistente) {
     panelExistente.remove();
-
   }
 
-  const div =
+  const div = document.createElement("div");
 
-  document.createElement(
-  "div"
-  );
+  div.innerHTML = html;
 
-  div.innerHTML =
-  html;
-
-  dashboardSection.appendChild(
-  div.firstChild
-  );
-
+  dashboardSection.appendChild(div.firstChild);
 }
 
 /* =========================
    ACTUALIZAR TODO PRO
 ========================= */
 
-function actualizarSistemaCompleto(){
-
+function actualizarSistemaCompleto() {
   actualizarTodoCompleto();
 
   mostrarPanelDocente();
 
   mostrarCriticos();
-
 }
 
 /* =========================
@@ -3547,37 +2198,24 @@ actualizarSistemaCompleto();
    AUTO COMPLETAR FECHA
 ========================= */
 
-function colocarFechaActual(){
+function colocarFechaActual() {
+  const hoy = new Date();
 
-  const hoy =
+  const año = hoy.getFullYear();
 
-  new Date();
+  let mes = hoy.getMonth() + 1;
 
-  const año =
-  hoy.getFullYear();
+  let dia = hoy.getDate();
 
-  let mes =
-  hoy.getMonth() + 1;
-
-  let dia =
-  hoy.getDate();
-
-  if(mes < 10){
+  if (mes < 10) {
     mes = "0" + mes;
   }
 
-  if(dia < 10){
+  if (dia < 10) {
     dia = "0" + dia;
   }
 
-  fechaAccion.value =
-
-  año +
-  "-" +
-  mes +
-  "-" +
-  dia;
-
+  fechaAccion.value = año + "-" + mes + "-" + dia;
 }
 
 colocarFechaActual();
@@ -3587,40 +2225,26 @@ colocarFechaActual();
 ========================= */
 
 window.addEventListener(
+  "load",
 
-"load",
-
-function(){
-
-  document.getElementById(
-  "usuario"
-  ).focus();
-
-});
+  function () {
+    document.getElementById("usuario").focus();
+  },
+);
 
 /* =========================
    FIN
 ========================= */
 
-console.log(
-"Sistema disciplinario cargado"
-);
+console.log("Sistema disciplinario cargado");
 /* =========================
    REPORTE INSTITUCIONAL
 ========================= */
 
-function generarReporteInstitucional(){
+function generarReporteInstitucional() {
+  let ventana = window.open("", "_blank");
 
-  let ventana =
-
-  window.open(
-  "",
-  "_blank"
-  );
-
-  let contenido =
-
-  `
+  let contenido = `
   <html>
 
   <head>
@@ -3757,20 +2381,12 @@ function generarReporteInstitucional(){
 
   let totalGeneral = 0;
 
-  estudiantes.forEach(function(estudiante){
+  estudiantes.forEach(function (estudiante) {
+    const datos = contarAccionesEstudiante(estudiante.id);
 
-    const datos =
+    totalGeneral += datos.total;
 
-    contarAccionesEstudiante(
-    estudiante.id
-    );
-
-    totalGeneral +=
-    datos.total;
-
-    contenido +=
-
-    `
+    contenido += `
     <tr>
 
       <td>
@@ -3799,12 +2415,9 @@ function generarReporteInstitucional(){
 
     </tr>
     `;
-
   });
 
-  contenido +=
-
-  `
+  contenido += `
     <tr class="total">
 
       <td colspan="5">
@@ -3824,45 +2437,31 @@ function generarReporteInstitucional(){
   </html>
   `;
 
-  ventana.document.write(
-  contenido
-  );
+  ventana.document.write(contenido);
 
   ventana.document.close();
 
   ventana.print();
-
 }
 
 /* =========================
    BOTÓN REPORTE
 ========================= */
 
-const btnReporte =
+const btnReporte = document.createElement("button");
 
-document.createElement(
-"button"
-);
+btnReporte.innerText = "Generar reporte";
 
-btnReporte.innerText =
-"Generar reporte";
+btnReporte.style.marginBottom = "10px";
 
-btnReporte.style.marginBottom =
-"10px";
-
-btnReporte.style.marginRight =
-"10px";
+btnReporte.style.marginRight = "10px";
 
 /* =========================
    AGREGAR BOTÓN
 ========================= */
 
-if(dashboardSection){
-
-  dashboardSection.prepend(
-  btnReporte
-  );
-
+if (dashboardSection) {
+  dashboardSection.prepend(btnReporte);
 }
 
 /* =========================
@@ -3870,50 +2469,29 @@ if(dashboardSection){
 ========================= */
 
 btnReporte.addEventListener(
+  "click",
 
-"click",
-
-function(){
-
-  generarReporteInstitucional();
-
-});
+  function () {
+    generarReporteInstitucional();
+  },
+);
 
 /* =========================
    REPORTE INDIVIDUAL
 ========================= */
 
-function generarReporteAlumno(){
+function generarReporteAlumno() {
+  const estudiante = estudiantes.find((e) => e.nombre === buscarFicha.value);
 
-  const estudiante =
-
-  estudiantes.find(
-  e =>
-
-  e.nombre ===
-  buscarFicha.value
-  );
-
-  if(!estudiante){
-
-    alert(
-    "Seleccione estudiante"
-    );
+  if (!estudiante) {
+    alert("Seleccione estudiante");
 
     return;
-
   }
 
-  let ventana =
+  let ventana = window.open("", "_blank");
 
-  window.open(
-  "",
-  "_blank"
-  );
-
-  let contenido =
-
-  `
+  let contenido = `
   <html>
 
   <head>
@@ -4011,16 +2589,9 @@ function generarReporteAlumno(){
       </tr>
   `;
 
-  historial.forEach(function(item){
-
-    if(
-      item.estudianteId ===
-      estudiante.id
-    ){
-
-      contenido +=
-
-      `
+  historial.forEach(function (item) {
+    if (item.estudianteId === estudiante.id) {
+      contenido += `
       <tr>
 
         <td>
@@ -4041,14 +2612,10 @@ function generarReporteAlumno(){
 
       </tr>
       `;
-
     }
-
   });
 
-  contenido +=
-
-  `
+  contenido += `
     </table>
 
   </body>
@@ -4056,42 +2623,29 @@ function generarReporteAlumno(){
   </html>
   `;
 
-  ventana.document.write(
-  contenido
-  );
+  ventana.document.write(contenido);
 
   ventana.document.close();
 
   ventana.print();
-
 }
 
 /* =========================
    BOTÓN REPORTE ALUMNO
 ========================= */
 
-const btnReporteAlumno =
+const btnReporteAlumno = document.createElement("button");
 
-document.createElement(
-"button"
-);
+btnReporteAlumno.innerText = "Reporte estudiante";
 
-btnReporteAlumno.innerText =
-"Reporte estudiante";
-
-btnReporteAlumno.style.marginBottom =
-"10px";
+btnReporteAlumno.style.marginBottom = "10px";
 
 /* =========================
    AGREGAR BOTÓN
 ========================= */
 
-if(fichaSection){
-
-  fichaSection.prepend(
-  btnReporteAlumno
-  );
-
+if (fichaSection) {
+  fichaSection.prepend(btnReporteAlumno);
 }
 
 /* =========================
@@ -4099,126 +2653,72 @@ if(fichaSection){
 ========================= */
 
 btnReporteAlumno.addEventListener(
+  "click",
 
-"click",
-
-function(){
-
-  generarReporteAlumno();
-
-});
+  function () {
+    generarReporteAlumno();
+  },
+);
 /* =========================
    FILTRO REPORTE POR FECHA
 ========================= */
 
-function filtrarPorFecha(
+function filtrarPorFecha(fechaInicio, fechaFin) {
+  return historial.filter(function (item) {
+    const fecha = new Date(item.fecha);
 
-  fechaInicio,
-  fechaFin
-
-){
-
-  return historial.filter(function(item){
-
-    const fecha =
-
-    new Date(item.fecha);
-
-    return fecha >= fechaInicio
-    &&
-    fecha <= fechaFin;
-
+    return fecha >= fechaInicio && fecha <= fechaFin;
   });
-
 }
 
 /* =========================
    REPORTE SEMANAL
 ========================= */
 
-function generarReporteSemanal(){
+function generarReporteSemanal() {
+  const hoy = new Date();
 
-  const hoy =
-  new Date();
+  const semana = new Date();
 
-  const semana =
-  new Date();
+  semana.setDate(hoy.getDate() - 7);
 
-  semana.setDate(
-  hoy.getDate() - 7
-  );
-
-  const registros =
-
-  filtrarPorFecha(
-  semana,
-  hoy
-  );
+  const registros = filtrarPorFecha(semana, hoy);
 
   generarReportePeriodo(
-
     registros,
 
-    "Reporte semanal"
-
+    "Reporte semanal",
   );
-
 }
 
 /* =========================
    REPORTE MENSUAL
 ========================= */
 
-function generarReporteMensual(){
+function generarReporteMensual() {
+  const hoy = new Date();
 
-  const hoy =
-  new Date();
+  const mes = new Date();
 
-  const mes =
-  new Date();
+  mes.setDate(hoy.getDate() - 30);
 
-  mes.setDate(
-  hoy.getDate() - 30
-  );
-
-  const registros =
-
-  filtrarPorFecha(
-  mes,
-  hoy
-  );
+  const registros = filtrarPorFecha(mes, hoy);
 
   generarReportePeriodo(
-
     registros,
 
-    "Reporte mensual"
-
+    "Reporte mensual",
   );
-
 }
 
 /* =========================
    GENERAR REPORTE PERIODO
 ========================= */
 
-function generarReportePeriodo(
+function generarReportePeriodo(registros, titulo) {
+  let ventana = window.open("", "_blank");
 
-  registros,
-  titulo
-
-){
-
-  let ventana =
-
-  window.open(
-  "",
-  "_blank"
-  );
-
-  let contenido =
-
-  `
+  let contenido = `
   <html>
 
   <head>
@@ -4324,11 +2824,8 @@ function generarReportePeriodo(
       </tr>
   `;
 
-  registros.forEach(function(item){
-
-    contenido +=
-
-    `
+  registros.forEach(function (item) {
+    contenido += `
     <tr>
 
       <td>
@@ -4357,12 +2854,9 @@ function generarReportePeriodo(
 
     </tr>
     `;
-
   });
 
-  contenido +=
-
-  `
+  contenido += `
     </table>
 
   </body>
@@ -4370,58 +2864,37 @@ function generarReportePeriodo(
   </html>
   `;
 
-  ventana.document.write(
-  contenido
-  );
+  ventana.document.write(contenido);
 
   ventana.document.close();
 
   ventana.print();
-
 }
 
 /* =========================
    BOTONES REPORTE
 ========================= */
 
-const btnReporteSemanal =
+const btnReporteSemanal = document.createElement("button");
 
-document.createElement(
-"button"
-);
+btnReporteSemanal.innerText = "Reporte semanal";
 
-btnReporteSemanal.innerText =
-"Reporte semanal";
+btnReporteSemanal.style.marginRight = "10px";
 
-btnReporteSemanal.style.marginRight =
-"10px";
+const btnReporteMensual = document.createElement("button");
 
-const btnReporteMensual =
+btnReporteMensual.innerText = "Reporte mensual";
 
-document.createElement(
-"button"
-);
-
-btnReporteMensual.innerText =
-"Reporte mensual";
-
-btnReporteMensual.style.marginRight =
-"10px";
+btnReporteMensual.style.marginRight = "10px";
 
 /* =========================
    AGREGAR BOTONES
 ========================= */
 
-if(dashboardSection){
+if (dashboardSection) {
+  dashboardSection.prepend(btnReporteMensual);
 
-  dashboardSection.prepend(
-  btnReporteMensual
-  );
-
-  dashboardSection.prepend(
-  btnReporteSemanal
-  );
-
+  dashboardSection.prepend(btnReporteSemanal);
 }
 
 /* =========================
@@ -4429,57 +2902,39 @@ if(dashboardSection){
 ========================= */
 
 btnReporteSemanal.addEventListener(
+  "click",
 
-"click",
-
-function(){
-
-  generarReporteSemanal();
-
-});
+  function () {
+    generarReporteSemanal();
+  },
+);
 
 btnReporteMensual.addEventListener(
+  "click",
 
-"click",
-
-function(){
-
-  generarReporteMensual();
-
-});
+  function () {
+    generarReporteMensual();
+  },
+);
 
 /* =========================
    BUSCADOR GRADOS
 ========================= */
 
-const buscadorGrado =
+const buscadorGrado = document.createElement("input");
 
-document.createElement(
-"input"
-);
+buscadorGrado.placeholder = "Buscar estudiante en grado";
 
-buscadorGrado.placeholder =
-"Buscar estudiante en grado";
-
-buscadorGrado.style.marginBottom =
-"10px";
+buscadorGrado.style.marginBottom = "10px";
 
 /* =========================
    AGREGAR BUSCADOR
 ========================= */
 
-const gradoSection =
+const gradoSection = document.getElementById("gradoSection");
 
-document.getElementById(
-"gradoSection"
-);
-
-if(gradoSection){
-
-  gradoSection.prepend(
-  buscadorGrado
-  );
-
+if (gradoSection) {
+  gradoSection.prepend(buscadorGrado);
 }
 
 /* =========================
@@ -4487,89 +2942,49 @@ if(gradoSection){
 ========================= */
 
 buscadorGrado.addEventListener(
+  "keyup",
 
-"keyup",
+  function () {
+    const texto = buscadorGrado.value.toLowerCase();
 
-function(){
+    const filas = document.querySelectorAll(".tabla-grados tr");
 
-  const texto =
+    filas.forEach(function (fila, index) {
+      if (index === 0) {
+        return;
+      }
 
-  buscadorGrado.value
-  .toLowerCase();
-
-  const filas =
-
-  document.querySelectorAll(
-  ".tabla-grados tr"
-  );
-
-  filas.forEach(function(fila,index){
-
-    if(index === 0){
-      return;
-    }
-
-    if(
-
-      fila.innerText
-      .toLowerCase()
-      .includes(texto)
-
-    ){
-
-      fila.style.display =
-      "";
-
-    }
-
-    else{
-
-      fila.style.display =
-      "none";
-
-    }
-
-  });
-
-});
+      if (fila.innerText.toLowerCase().includes(texto)) {
+        fila.style.display = "";
+      } else {
+        fila.style.display = "none";
+      }
+    });
+  },
+);
 /* =========================
    RESPALDO LOCAL
+   [DEPRECADO] - Eliminado en v2, Firebase es la unica fuente de datos
 ========================= */
 
-  localStorage.setItem(
+localStorage.setItem(
+  "educonduct_historial",
 
-    "educonduct_historial",
-
-    JSON.stringify(historial)
-
-  );
+  JSON.stringify(historial),
+);
 /* =========================
    CARGAR RESPALDO
 ========================= */
 
-  const datos =
+const datos = localStorage.getItem("educonduct_historial");
 
-  localStorage.getItem(
-  "educonduct_historial"
-  );
+if (datos) {
+  const respaldo = JSON.parse(datos);
 
-  if(datos){
-
-    const respaldo =
-
-    JSON.parse(datos);
-
-    if(
-      respaldo.length >
-      historial.length
-    ){
-
-      historial =
-      respaldo;
-
-    }
-
+  if (respaldo.length > historial.length) {
+    historial = respaldo;
   }
+}
 /* =========================
    AUTO GUARDADADO
 
@@ -4577,202 +2992,119 @@ function(){
    CONTADOR GENERAL
 ========================= */
 
-function obtenerResumenGeneral(){
-
+function obtenerResumenGeneral() {
   let demeritos = 0;
   let redenciones = 0;
   let reconocimientos = 0;
 
-  historial.forEach(function(item){
-
-    if(item.tipo === "demerito"){
+  historial.forEach(function (item) {
+    if (item.tipo === "demerito") {
       demeritos++;
     }
 
-    if(item.tipo === "redencion"){
+    if (item.tipo === "redencion") {
       redenciones++;
     }
 
-    if(item.tipo === "reconocimiento"){
+    if (item.tipo === "reconocimiento") {
       reconocimientos++;
     }
-
   });
 
   return {
+    demeritos: demeritos,
 
-    demeritos:
-    demeritos,
+    redenciones: redenciones,
 
-    redenciones:
-    redenciones,
+    reconocimientos: reconocimientos,
 
-    reconocimientos:
-    reconocimientos,
-
-    total:
-    demeritos - redenciones
-
+    total: demeritos - redenciones,
   };
-
 }
 
 /* =========================
    PANEL GENERAL
 ========================= */
 
-function mostrarResumenGeneral(){
+function mostrarResumenGeneral() {
+  const datos = obtenerResumenGeneral();
 
-  const datos =
+  let panel = document.getElementById("panelResumenGeneral");
 
-  obtenerResumenGeneral();
-
-  let panel =
-
-  document.getElementById(
-  "panelResumenGeneral"
-  );
-
-  if(panel){
-
+  if (panel) {
     panel.remove();
-
   }
 
-  panel =
+  panel = document.createElement("div");
 
-  document.createElement(
-  "div"
-  );
+  panel.id = "panelResumenGeneral";
 
-  panel.id =
-  "panelResumenGeneral";
-
-  panel.className =
-  "card";
+  panel.className = "card";
 
   panel.innerHTML =
+    "<h2>Resumen institucional</h2>" +
+    "<p><strong>Total deméritos:</strong> " +
+    datos.demeritos +
+    "</p>" +
+    "<p><strong>Total redenciones:</strong> " +
+    datos.redenciones +
+    "</p>" +
+    "<p><strong>Total reconocimientos:</strong> " +
+    datos.reconocimientos +
+    "</p>" +
+    "<p><strong>Total general:</strong> " +
+    datos.total +
+    "</p>";
 
-  "<h2>Resumen institucional</h2>" +
-
-  "<p><strong>Total deméritos:</strong> " +
-
-  datos.demeritos +
-
-  "</p>" +
-
-  "<p><strong>Total redenciones:</strong> " +
-
-  datos.redenciones +
-
-  "</p>" +
-
-  "<p><strong>Total reconocimientos:</strong> " +
-
-  datos.reconocimientos +
-
-  "</p>" +
-
-  "<p><strong>Total general:</strong> " +
-
-  datos.total +
-
-  "</p>";
-
-  dashboardSection.appendChild(
-  panel
-  );
-
+  dashboardSection.appendChild(panel);
 }
 
 /* =========================
    DETALLE ESTUDIANTE
 ========================= */
 
-function obtenerDetalleEstudiante(
-
-  estudianteId
-
-){
-
-  return historial.filter(function(item){
-
-    return item.estudianteId ===
-    estudianteId;
-
+function obtenerDetalleEstudiante(estudianteId) {
+  return historial.filter(function (item) {
+    return item.estudianteId === estudianteId;
   });
-
 }
 
 /* =========================
    EXPORTAR JSON
 ========================= */
 
-function exportarJSON(){
+function exportarJSON() {
+  const contenido = JSON.stringify(historial, null, 2);
 
-  const contenido =
+  const blob = new Blob([contenido], {
+    type: "application/json",
+  });
 
-  JSON.stringify(
-  historial,
-  null,
-  2
-  );
+  const enlace = document.createElement("a");
 
-  const blob =
+  enlace.href = URL.createObjectURL(blob);
 
-  new Blob(
-  [contenido],
-  {
-    type:"application/json"
-  }
-  );
-
-  const enlace =
-
-  document.createElement(
-  "a"
-  );
-
-  enlace.href =
-
-  URL.createObjectURL(
-  blob
-  );
-
-  enlace.download =
-  "educonduct_respaldo.json";
+  enlace.download = "educonduct_respaldo.json";
 
   enlace.click();
 
-  mostrarMensaje(
-  "Respaldo exportado"
-  );
-
+  mostrarMensaje("Respaldo exportado");
 }
 
 /* =========================
    BOTÓN JSON
 ========================= */
 
-const btnJSON =
+const btnJSON = document.createElement("button");
 
-document.createElement(
-"button"
-);
-
-btnJSON.innerText =
-"Exportar respaldo";
+btnJSON.innerText = "Exportar respaldo";
 
 /* =========================
    AGREGAR BOTÓN
 ========================= */
 
-if(dashboardSection){
-
-  dashboardSection.prepend(
-  btnJSON
-  );
-
+if (dashboardSection) {
+  dashboardSection.prepend(btnJSON);
 }
 
 /* =========================
@@ -4780,119 +3112,69 @@ if(dashboardSection){
 ========================= */
 
 btnJSON.addEventListener(
+  "click",
 
-"click",
-
-function(){
-
-  exportarJSON();
-
-});
+  function () {
+    exportarJSON();
+  },
+);
 
 /* =========================
    IMPORTAR JSON
 ========================= */
 
-function importarJSON(archivo){
+function importarJSON(archivo) {
+  const lector = new FileReader();
 
-  const lector =
+  lector.onload = function (e) {
+    try {
+      const datos = JSON.parse(e.target.result);
 
-  new FileReader();
-
-  lector.onload =
-
-  function(e){
-
-    try{
-
-      const datos =
-
-      JSON.parse(
-      e.target.result
-      );
-
-      if(
-        Array.isArray(datos)
-      ){
-
-        historial =
-        datos;
+      if (Array.isArray(datos)) {
+        historial = datos;
 
         actualizarSistemaCompleto();
 
-        mostrarMensaje(
-        "Respaldo importado"
-        );
-
+        mostrarMensaje("Respaldo importado");
       }
-
+    } catch (error) {
+      alert("Archivo inválido");
     }
-
-    catch(error){
-
-      alert(
-      "Archivo inválido"
-      );
-
-    }
-
   };
 
-  lector.readAsText(
-  archivo
-  );
-
+  lector.readAsText(archivo);
 }
 
 /* =========================
    INPUT IMPORTAR
 ========================= */
 
-const inputImportar =
+const inputImportar = document.createElement("input");
 
-document.createElement(
-"input"
-);
+inputImportar.type = "file";
 
-inputImportar.type =
-"file";
+inputImportar.accept = ".json";
 
-inputImportar.accept =
-".json";
-
-inputImportar.style.display =
-"none";
+inputImportar.style.display = "none";
 
 /* =========================
    BOTÓN IMPORTAR
 ========================= */
 
-const btnImportar =
+const btnImportar = document.createElement("button");
 
-document.createElement(
-"button"
-);
+btnImportar.innerText = "Importar respaldo";
 
-btnImportar.innerText =
-"Importar respaldo";
-
-btnImportar.style.marginRight =
-"10px";
+btnImportar.style.marginRight = "10px";
 
 /* =========================
    AGREGAR BOTÓN
 ========================= */
 
-if(dashboardSection){
+if (dashboardSection) {
+  dashboardSection.prepend(btnImportar);
 
-  dashboardSection.prepend(
-  btnImportar
-  );
-
-  dashboardSection.appendChild(
-  inputImportar
-  );
-
+  dashboardSection.appendChild(inputImportar);
 }
 
 /* =========================
@@ -4900,32 +3182,22 @@ if(dashboardSection){
 ========================= */
 
 btnImportar.addEventListener(
+  "click",
 
-"click",
-
-function(){
-
-  inputImportar.click();
-
-});
+  function () {
+    inputImportar.click();
+  },
+);
 
 inputImportar.addEventListener(
+  "change",
 
-"change",
-
-function(){
-
-  if(
-    inputImportar.files.length > 0
-  ){
-
-    importarJSON(
-    inputImportar.files[0]
-    );
-
-  }
-
-});
+  function () {
+    if (inputImportar.files.length > 0) {
+      importarJSON(inputImportar.files[0]);
+    }
+  },
+);
 
 /* =========================
    ACTUALIZAR PANEL
@@ -4943,323 +3215,175 @@ AGREGA:
    GRÁFICAS ESTADÍSTICAS
 ========================= */
 
-function generarGraficaEstadisticas(){
+function generarGraficaEstadisticas() {
+  let panel = document.getElementById("graficaEstadisticas");
 
-  let panel =
-
-  document.getElementById(
-  "graficaEstadisticas"
-  );
-
-  if(panel){
-
+  if (panel) {
     panel.remove();
-
   }
 
-  panel =
+  panel = document.createElement("div");
 
-  document.createElement(
-  "div"
-  );
+  panel.id = "graficaEstadisticas";
 
-  panel.id =
-  "graficaEstadisticas";
+  panel.className = "card";
 
-  panel.className =
-  "card";
+  let html = "<h2>Resumen visual</h2>";
 
-  let html =
+  const grados = ["4°", "5°", "6°", "7°", "8°", "9°"];
 
-  "<h2>Resumen visual</h2>";
-
-  const grados =
-
-  ["4°","5°","6°","7°","8°","9°"];
-
-  grados.forEach(function(grado){
-
+  grados.forEach(function (grado) {
     let demeritos = 0;
 
     let redenciones = 0;
 
-    historial.forEach(function(item){
-
-      if(
-        item.grado === grado
-      ){
-
-        if(
-          item.tipo ===
-          "demerito"
-        ){
-
+    historial.forEach(function (item) {
+      if (item.grado === grado) {
+        if (item.tipo === "demerito") {
           demeritos++;
-
         }
 
-        if(
-          item.tipo ===
-          "redencion"
-        ){
-
+        if (item.tipo === "redencion") {
           redenciones++;
-
         }
-
       }
-
     });
 
-    const total =
+    const total = demeritos - redenciones;
 
-    demeritos
-    -
-    redenciones;
+    const ancho = total * 12;
 
-    const ancho =
+    html += "<div style='margin-bottom:12px;'>";
 
-    total * 12;
+    html += "<strong>" + grado + "</strong>";
 
     html +=
-
-    "<div style='margin-bottom:12px;'>";
-
-    html +=
-
-    "<strong>" +
-
-    grado +
-
-    "</strong>";
+      "<div style='background:#dbeafe;height:20px;border-radius:10px;overflow:hidden;'>";
 
     html +=
+      "<div style='width:" +
+      ancho +
+      "px;height:20px;background:#2563eb;border-radius:10px;'></div>";
 
-    "<div style='background:#dbeafe;height:20px;border-radius:10px;overflow:hidden;'>";
+    html += "</div>";
 
-    html +=
+    html += "<small>Total: " + total + "</small>";
 
-    "<div style='width:" +
-
-    ancho +
-
-    "px;height:20px;background:#2563eb;border-radius:10px;'></div>";
-
-    html +=
-
-    "</div>";
-
-    html +=
-
-    "<small>Total: " +
-
-    total +
-
-    "</small>";
-
-    html +=
-
-    "</div>";
-
+    html += "</div>";
   });
 
-  panel.innerHTML =
-  html;
+  panel.innerHTML = html;
 
-  dashboardSection.appendChild(
-  panel
-  );
-
+  dashboardSection.appendChild(panel);
 }
 
 /* =========================
    ÚLTIMAS ACCIONES
 ========================= */
 
-function mostrarUltimasAcciones(){
+function mostrarUltimasAcciones() {
+  let panel = document.getElementById("ultimasAcciones");
 
-  let panel =
-
-  document.getElementById(
-  "ultimasAcciones"
-  );
-
-  if(panel){
-
+  if (panel) {
     panel.remove();
-
   }
 
-  panel =
+  panel = document.createElement("div");
 
-  document.createElement(
-  "div"
-  );
+  panel.id = "ultimasAcciones";
 
-  panel.id =
-  "ultimasAcciones";
+  panel.className = "card";
 
-  panel.className =
-  "card";
+  let html = "<h2>Últimas acciones</h2>";
 
-  let html =
-
-  "<h2>Últimas acciones</h2>";
-
-  html +=
-  "<ul>";
+  html += "<ul>";
 
   historial
-  .slice()
-  .reverse()
-  .slice(0,10)
-  .forEach(function(item){
+    .slice()
+    .reverse()
+    .slice(0, 10)
+    .forEach(function (item) {
+      html +=
+        "<li style='margin-bottom:8px;'>" +
+        "<strong>" +
+        item.nombre +
+        "</strong><br>" +
+        item.tipo.toUpperCase() +
+        " | " +
+        item.descripcion +
+        "<br>" +
+        item.fecha +
+        "</li>";
+    });
 
-    html +=
+  html += "</ul>";
 
-    "<li style='margin-bottom:8px;'>" +
+  panel.innerHTML = html;
 
-    "<strong>" +
-
-    item.nombre +
-
-    "</strong><br>" +
-
-    item.tipo.toUpperCase() +
-
-    " | " +
-
-    item.descripcion +
-
-    "<br>" +
-
-    item.fecha +
-
-    "</li>";
-
-  });
-
-  html +=
-  "</ul>";
-
-  panel.innerHTML =
-  html;
-
-  dashboardSection.appendChild(
-  panel
-  );
-
+  dashboardSection.appendChild(panel);
 }
 
 /* =========================
    DOCENTES MÁS ACTIVOS
 ========================= */
 
-function mostrarDocentesActivos(){
-
+function mostrarDocentesActivos() {
   let contador = {};
 
-  historial.forEach(function(item){
-
-    if(!contador[item.docente]){
-
+  historial.forEach(function (item) {
+    if (!contador[item.docente]) {
       contador[item.docente] = 0;
-
     }
 
     contador[item.docente]++;
-
   });
 
   let lista = [];
 
-  for(let docente in contador){
-
+  for (let docente in contador) {
     lista.push({
+      docente: docente,
 
-      docente:
-      docente,
-
-      total:
-      contador[docente]
-
+      total: contador[docente],
     });
-
   }
 
-  lista.sort(function(a,b){
-
+  lista.sort(function (a, b) {
     return b.total - a.total;
-
   });
 
-  let panel =
+  let panel = document.getElementById("docentesActivos");
 
-  document.getElementById(
-  "docentesActivos"
-  );
-
-  if(panel){
-
+  if (panel) {
     panel.remove();
-
   }
 
-  panel =
+  panel = document.createElement("div");
 
-  document.createElement(
-  "div"
-  );
+  panel.id = "docentesActivos";
 
-  panel.id =
-  "docentesActivos";
+  panel.className = "card";
 
-  panel.className =
-  "card";
+  let html = "<h2>Docentes más activos</h2>";
 
-  let html =
+  html += "<ul>";
 
-  "<h2>Docentes más activos</h2>";
-
-  html +=
-  "<ul>";
-
-  lista.forEach(function(item){
-
-    html +=
-
-    "<li>" +
-
-    item.docente +
-
-    " | " +
-
-    item.total +
-
-    " acciones" +
-
-    "</li>";
-
+  lista.forEach(function (item) {
+    html += "<li>" + item.docente + " | " + item.total + " acciones" + "</li>";
   });
 
-  html +=
-  "</ul>";
+  html += "</ul>";
 
-  panel.innerHTML =
-  html;
+  panel.innerHTML = html;
 
-  dashboardSection.appendChild(
-  panel
-  );
-
+  dashboardSection.appendChild(panel);
 }
 
 /* =========================
    ACTUALIZACIÓN TOTAL
 ========================= */
 
-function actualizarPanelesDashboard(){
-
+function actualizarPanelesDashboard() {
   mostrarTopEstudiantes();
 
   mostrarPanelDocente();
@@ -5269,7 +3393,6 @@ function actualizarPanelesDashboard(){
   mostrarUltimasAcciones();
 
   mostrarDocentesActivos();
-
 }
 
 /* =========================
@@ -5291,25 +3414,18 @@ actualizarPanelesDashboard();
    CONTADOR AUTOMÁTICO
 ========================= */
 
-setInterval(function(){
-
+setInterval(function () {
   actualizarPanelesDashboard();
-
-},15000);
+}, 15000);
 
 /* =========================
    LIMPIAR ESTADÍSTICAS
 ========================= */
 
-function limpiarEstadisticas(){
+function limpiarEstadisticas() {
+  estadisticasContenido.innerHTML = "<p>Seleccione tipo de estadística</p>";
 
-  estadisticasContenido.innerHTML =
-
-  "<p>Seleccione tipo de estadística</p>";
-
-  tipoEstadistica.value =
-  "";
-
+  tipoEstadistica.value = "";
 }
 
 /* =========================
@@ -5317,39 +3433,27 @@ function limpiarEstadisticas(){
 ========================= */
 
 dashboardSection.addEventListener(
+  "dblclick",
 
-"dblclick",
+  function () {
+    limpiarEstadisticas();
 
-function(){
-
-  limpiarEstadisticas();
-
-  mostrarMensaje(
-  "Panel reiniciado"
-  );
-
-});
+    mostrarMensaje("Panel reiniciado");
+  },
+);
 
 /* =========================
    VERIFICACIÓN
 ========================= */
 
-console.log(
-"Paneles avanzados cargados"
-);
+console.log("Paneles avanzados cargados");
 /* =========================
    FILTRO POR TIPO
 ========================= */
 
-const filtroTipo =
+const filtroTipo = document.createElement("select");
 
-document.createElement(
-"select"
-);
-
-filtroTipo.innerHTML =
-
-`
+filtroTipo.innerHTML = `
 <option value="">
 Todos los tipos
 </option>
@@ -5371,12 +3475,8 @@ Reconocimientos
    AGREGAR FILTRO
 ========================= */
 
-if(historialSection){
-
-  historialSection.prepend(
-  filtroTipo
-  );
-
+if (historialSection) {
+  historialSection.prepend(filtroTipo);
 }
 
 /* =========================
@@ -5384,91 +3484,53 @@ if(historialSection){
 ========================= */
 
 filtroTipo.addEventListener(
+  "change",
 
-"change",
+  function () {
+    const tipo = filtroTipo.value;
 
-function(){
+    listaHistorial.innerHTML = "";
 
-  const tipo =
-  filtroTipo.value;
+    let registros = historial;
 
-  listaHistorial.innerHTML =
-  "";
+    if (tipo !== "") {
+      registros = historial.filter(function (item) {
+        return item.tipo === tipo;
+      });
+    }
 
-  let registros =
-  historial;
+    registros
+      .slice()
+      .reverse()
+      .forEach(function (item) {
+        const li = document.createElement("li");
 
-  if(tipo !== ""){
+        li.innerHTML =
+          "<strong>" +
+          item.nombre +
+          "</strong><br>" +
+          item.tipo.toUpperCase() +
+          " | " +
+          item.descripcion +
+          "<br>" +
+          "Docente: " +
+          item.docente +
+          "<br>" +
+          "Fecha: " +
+          item.fecha;
 
-    registros =
-
-    historial.filter(function(item){
-
-      return item.tipo ===
-      tipo;
-
-    });
-
-  }
-
-  registros
-  .slice()
-  .reverse()
-  .forEach(function(item){
-
-    const li =
-
-    document.createElement(
-    "li"
-    );
-
-    li.innerHTML =
-
-    "<strong>" +
-
-    item.nombre +
-
-    "</strong><br>" +
-
-    item.tipo.toUpperCase() +
-
-    " | " +
-
-    item.descripcion +
-
-    "<br>" +
-
-    "Docente: " +
-
-    item.docente +
-
-    "<br>" +
-
-    "Fecha: " +
-
-    item.fecha;
-
-    listaHistorial.appendChild(
-    li
-    );
-
-  });
-
-});
+        listaHistorial.appendChild(li);
+      });
+  },
+);
 
 /* =========================
    FILTRO POR GRADO
 ========================= */
 
-const filtroGrado =
+const filtroGrado = document.createElement("select");
 
-document.createElement(
-"select"
-);
-
-filtroGrado.innerHTML =
-
-`
+filtroGrado.innerHTML = `
 <option value="">
 Todos los grados
 </option>
@@ -5485,12 +3547,8 @@ Todos los grados
    AGREGAR FILTRO
 ========================= */
 
-if(historialSection){
-
-  historialSection.prepend(
-  filtroGrado
-  );
-
+if (historialSection) {
+  historialSection.prepend(filtroGrado);
 }
 
 /* =========================
@@ -5498,125 +3556,76 @@ if(historialSection){
 ========================= */
 
 filtroGrado.addEventListener(
+  "change",
 
-"change",
-
-function(){
-
-  aplicarFiltrosHistorial();
-
-});
+  function () {
+    aplicarFiltrosHistorial();
+  },
+);
 
 /* =========================
    COMBINAR FILTROS
 ========================= */
 
-function aplicarFiltrosHistorial(){
+function aplicarFiltrosHistorial() {
+  const tipo = filtroTipo.value;
 
-  const tipo =
-  filtroTipo.value;
+  const grado = filtroGrado.value;
 
-  const grado =
-  filtroGrado.value;
+  listaHistorial.innerHTML = "";
 
-  listaHistorial.innerHTML =
-  "";
+  let registros = historial;
 
-  let registros =
-  historial;
-
-  if(tipo !== ""){
-
-    registros = registros.filter(
-    function(item){
-
-      return item.tipo ===
-      tipo;
-
+  if (tipo !== "") {
+    registros = registros.filter(function (item) {
+      return item.tipo === tipo;
     });
-
   }
 
-  if(grado !== ""){
-
-    registros = registros.filter(
-    function(item){
-
-      return item.grado ===
-      grado;
-
+  if (grado !== "") {
+    registros = registros.filter(function (item) {
+      return item.grado === grado;
     });
-
   }
 
   registros
-  .slice()
-  .reverse()
-  .forEach(function(item){
+    .slice()
+    .reverse()
+    .forEach(function (item) {
+      const li = document.createElement("li");
 
-    const li =
+      li.innerHTML =
+        "<strong>" +
+        item.nombre +
+        "</strong><br>" +
+        item.tipo.toUpperCase() +
+        " | " +
+        item.descripcion +
+        "<br>" +
+        "Docente: " +
+        item.docente +
+        "<br>" +
+        "Fecha: " +
+        item.fecha;
 
-    document.createElement(
-    "li"
-    );
-
-    li.innerHTML =
-
-    "<strong>" +
-
-    item.nombre +
-
-    "</strong><br>" +
-
-    item.tipo.toUpperCase() +
-
-    " | " +
-
-    item.descripcion +
-
-    "<br>" +
-
-    "Docente: " +
-
-    item.docente +
-
-    "<br>" +
-
-    "Fecha: " +
-
-    item.fecha;
-
-    listaHistorial.appendChild(
-    li
-    );
-
-  });
-
+      listaHistorial.appendChild(li);
+    });
 }
 
 /* =========================
    BUSCADOR HISTORIAL
 ========================= */
 
-const buscadorHistorial =
+const buscadorHistorial = document.createElement("input");
 
-document.createElement(
-"input"
-);
-
-buscadorHistorial.placeholder =
-"Buscar en historial";
+buscadorHistorial.placeholder = "Buscar en historial";
 
 /* =========================
    AGREGAR BUSCADOR
 ========================= */
 
-if(historialSection){
-
-  historialSection.prepend(
-  buscadorHistorial
-  );
-
+if (historialSection) {
+  historialSection.prepend(buscadorHistorial);
 }
 
 /* =========================
@@ -5624,88 +3633,43 @@ if(historialSection){
 ========================= */
 
 buscadorHistorial.addEventListener(
+  "keyup",
 
-"keyup",
+  function () {
+    const texto = buscadorHistorial.value.toLowerCase();
 
-function(){
+    const elementos = listaHistorial.querySelectorAll("li");
 
-  const texto =
-
-  buscadorHistorial.value
-  .toLowerCase();
-
-  const elementos =
-
-  listaHistorial.querySelectorAll(
-  "li"
-  );
-
-  elementos.forEach(function(li){
-
-    if(
-
-      li.innerText
-      .toLowerCase()
-      .includes(texto)
-
-    ){
-
-      li.style.display =
-      "";
-
-    }
-
-    else{
-
-      li.style.display =
-      "none";
-
-    }
-
-  });
-
-});
+    elementos.forEach(function (li) {
+      if (li.innerText.toLowerCase().includes(texto)) {
+        li.style.display = "";
+      } else {
+        li.style.display = "none";
+      }
+    });
+  },
+);
 
 /* =========================
    CONTADOR HISTORIAL
 ========================= */
 
-function mostrarCantidadHistorial(){
+function mostrarCantidadHistorial() {
+  let contador = document.getElementById("contadorHistorial");
 
-  let contador =
-
-  document.getElementById(
-  "contadorHistorial"
-  );
-
-  if(contador){
-
+  if (contador) {
     contador.remove();
-
   }
 
-  contador =
+  contador = document.createElement("p");
 
-  document.createElement(
-  "p"
-  );
+  contador.id = "contadorHistorial";
 
-  contador.id =
-  "contadorHistorial";
+  contador.style.marginBottom = "10px";
 
-  contador.style.marginBottom =
-  "10px";
+  contador.innerHTML = "<strong>Total registros:</strong> " + historial.length;
 
-  contador.innerHTML =
-
-  "<strong>Total registros:</strong> " +
-
-  historial.length;
-
-  historialSection.prepend(
-  contador
-  );
-
+  historialSection.prepend(contador);
 }
 
 /* =========================
@@ -5727,59 +3691,33 @@ mostrarCantidadHistorial();
    SCROLL HISTORIAL
 ========================= */
 
-listaHistorial.style.maxHeight =
-"600px";
+listaHistorial.style.maxHeight = "600px";
 
-listaHistorial.style.overflowY =
-"auto";
+listaHistorial.style.overflowY = "auto";
 
 /* =========================
    FIN
 ========================= */
 
-console.log(
-"Historial avanzado cargado"
-);
+console.log("Historial avanzado cargado");
 /* =========================
    CITATORIO
 ========================= */
 
-function generarCitatorio(){
+function generarCitatorio() {
+  const estudiante = estudiantes.find((e) => e.nombre === buscarFicha.value);
 
-  const estudiante =
-
-  estudiantes.find(
-  e =>
-
-  e.nombre ===
-  buscarFicha.value
-  );
-
-  if(!estudiante){
-
-    alert(
-    "Seleccione estudiante"
-    );
+  if (!estudiante) {
+    alert("Seleccione estudiante");
 
     return;
-
   }
 
-  let ventana =
+  let ventana = window.open("", "_blank");
 
-  window.open(
-  "",
-  "_blank"
-  );
+  const fechaActual = new Date().toLocaleDateString();
 
-  const fechaActual =
-
-  new Date()
-  .toLocaleDateString();
-
-  const contenido =
-
-  `
+  const contenido = `
   <html>
 
   <head>
@@ -5921,45 +3859,31 @@ function generarCitatorio(){
   </html>
   `;
 
-  ventana.document.write(
-  contenido
-  );
+  ventana.document.write(contenido);
 
   ventana.document.close();
 
   ventana.print();
-
 }
 
 /* =========================
    BOTÓN CITATORIO
 ========================= */
 
-const btnCitatorio =
+const btnCitatorio = document.createElement("button");
 
-document.createElement(
-"button"
-);
+btnCitatorio.innerText = "Generar citatorio";
 
-btnCitatorio.innerText =
-"Generar citatorio";
+btnCitatorio.style.marginBottom = "10px";
 
-btnCitatorio.style.marginBottom =
-"10px";
-
-btnCitatorio.style.marginRight =
-"10px";
+btnCitatorio.style.marginRight = "10px";
 
 /* =========================
    AGREGAR BOTÓN
 ========================= */
 
-if(fichaSection){
-
-  fichaSection.prepend(
-  btnCitatorio
-  );
-
+if (fichaSection) {
+  fichaSection.prepend(btnCitatorio);
 }
 
 /* =========================
@@ -5967,11 +3891,9 @@ if(fichaSection){
 ========================= */
 
 btnCitatorio.addEventListener(
+  "click",
 
-"click",
-
-function(){
-
-  generarCitatorio();
-
-});
+  function () {
+    generarCitatorio();
+  },
+);
