@@ -737,7 +737,8 @@ tipoAccion.addEventListener(
 );
 
 /* =========================
-   MOSTRAR INPUT OTRO
+   INPUT OTRO
+   Permite registrar faltas no contempladas en el catalogo
 ========================= */
 
 descripcionAccion.addEventListener(
