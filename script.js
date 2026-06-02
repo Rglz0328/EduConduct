@@ -3028,6 +3028,7 @@ function obtenerResumenGeneral() {
 
 /* =========================
    PANEL GENERAL
+   [SIMPLIFICADO] - Se elimino resumen institucional y visual duplicados
 ========================= */
 
 function mostrarResumenGeneral() {
