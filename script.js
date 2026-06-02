@@ -996,7 +996,8 @@ function mostrarHistorialGeneral() {
 }
 
 /* =========================
-   MENSAJES
+   MENSAJES DE CONFIRMACION VISUAL
+   Notifica al usuario despues de cada accion exitosa
 ========================= */
 
 function mostrarMensaje(texto) {
